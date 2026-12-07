@@ -1,3 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+
+
+
 <style>
 @import url("https://p.typekit.net/p.css?s=1&k=umq5keu&ht=tk&f=39496.39498.39502.39504.39505.39508&a=63447791&app=typekit&e=css");
 @font-face {
@@ -73,10 +84,18 @@
   transform: translateX(-5%);
   overflow: hidden;
   margin: 0;
-  padding: 0;
+  padding: 0px 0px 0px 10px;
   box-sizing: border-box;
   font: inherit;
 }
+  .faqContain {
+    overflow-x: hidden;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+}
+
 .faqALL a {
   border: 0 !important;
   color: inherit;
@@ -1352,15 +1371,7 @@ summary.faqTXTextras span {
     padding-top: clamp(10px, 10vh, 100px);
     padding-bottom: clamp(10px, 10%, 40px);
   }
-  .faqALL {
-    max-width: 100vw !important;
-    width: 100% !important;
-    height: auto;
-    transform: translateX(0%);
-  }
-  *, *::before, *::after {
-    box-sizing: border-box;
-}
+
   .faqMOBhide {
     display: none;
   }
@@ -2428,7 +2439,8 @@ summary.faqTXTextras span {
     <div class="faqBODYnavitem hoverOrange" style="border: 0;"><a href="#Contacts">How do I get help?</a></div>
   </nav>
 </div>
-<main class="faqALL">
+<main class="faqContain">
+<div class="faqALL">
 <header class="faqARTcontainer" style="pointer-events: none; touch-action: none;">
     <div class="faqARTwrapper">
         <div class="faqARTmag">
@@ -2487,10 +2499,10 @@ summary.faqTXTextras span {
                         <div class="faqANSWERbox">
                             <span class="faqTXTanswer"><strong>If you're a Subscriber, </strong>follow these simple steps: </span>
                             <div class="faqTXTsub faqRESETaccordian faqGAP faqPADDINGtop">
-                                <div><p>●&nbsp; On your device, open the internet. (like Safari, Chrome, or Edge)</p></div>
-                                <div><p>●&nbsp; At the top of the screen, tap the long white bar.</p></div>
+                                <div><p><strong>1. </strong>On your device, open the internet. (like Safari, Chrome, or Edge)</p></div>
+                                <div><p><strong>2. </strong>At the top of the screen, tap the long white bar.</p></div>
                                 <div><details class="faqSUBaccordian">
-                                    <summary>●&nbsp; Go to your myAccount page. Find yours here. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg></summary>
+                                    <summary><strong>3. </strong> to your myAccount page. Find yours here. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg></summary>
                                     <div class="faqBODYlist faqSUBindent faqTXTsub">
                                         <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use xlink:href="#AnnArborNewsSolid"></use></svg>
@@ -2526,8 +2538,8 @@ summary.faqTXTextras span {
                                         </a></div>
                                     </div>
                                 </details></div>
-                                <div><p>●&nbsp; Tap Go or Enter to open the page.</p></div>
-                                <div><p>●&nbsp; Tap on “REGISTER.” Once registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or friends email addresses!</p></div>
+                                <div><p><strong>4. </strong>Tap Go or Enter to open the page.</p></div>
+                                <div><p><strong>5. </strong>Tap on “REGISTER.” Once registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or friends email addresses!</p></div>
                             </div>
                             <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
@@ -2562,7 +2574,7 @@ summary.faqTXTextras span {
                             <span class="faqTXTanswer"><strong>With Family Share </strong>you can add up to four more individual logins at no extra cost. Here's how. </span>
                             <div class="faqTXTsub faqRESETaccordian faqGAP faqMARGINbottom faqPADDINGtop">
                                 <div><details class="faqSUBaccordian">
-                                    <summary>●&nbsp; Go to your myAccount page. Find yours here.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg></summary>
+                                    <summary><strong>1. </strong>Go to your myAccount page. Find yours here and click or tap it. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg></summary>
                                     <div class="faqBODYlist faqSUBindent faqTXTsub">
                                         <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use xlink:href="#AnnArborNewsSolid"></use></svg>
@@ -2598,17 +2610,11 @@ summary.faqTXTextras span {
                                         </a></div>
                                     </div>
                                 </details></div>
-                                <div><p>●&nbsp;  If already signed in, Sign Out before proceeding.</p></div>
-                                <div><p>●&nbsp; Tap on &lsquo;REGISTER.&rsquo; Once registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or friends email addresses!</p></div>
-                                <div><p>●&nbsp; Tap Go or Enter to open the page.</p></div>
-                                <div><p>●&nbsp; Click the big &lsquo;ACTIVATE&rsquo; button.</p></div>
-                                <div><p>●&nbsp; Click the &lsquo;CONTINUE&rsquo; button.</p></div>
-                                <div><p>●&nbsp; Enter the email address of each family member.</p></div>
-                                <div><p>●&nbsp; Set up a password for each account.</p></div>
-                                <div><p>●&nbsp; Click the &lsquo;Create Account&rsquo; button.</p></div>
-                                <div><p>●&nbsp; Select a primary look up option from the pulldown AND enter it below.</p></div>
-                                <div><p>●&nbsp; Select a look up option from the pulldown AND enter it below.</p></div>
-                                <div><p>●&nbsp; Click &lsquo;Link Subscription.&rsquo;</p></div>
+                                <div><p><strong>2. </strong> Click or tap the large &lsquo;REGISTER&rsquo; button. Once registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or friends email addresses!</p></div>
+                                <div><p><strong>3. </strong> Enter each family memberrsquo;s email address.</p></div>
+                                <div><p><strong>4. </strong> Create a password for each additional member. <i>*Repeat this process separately for each person.</i></p></div>
+                                <div><p><strong>5. </strong> Choose the second look-up option from the dropdown and enter it below.</p></div>
+                                
                             </div>
                             <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
@@ -2718,10 +2724,10 @@ summary.faqTXTextras span {
                         <div class="faqANSWERbox">
                             <span class="faqTXTanswer"><strong>If you're a Subscriber, </strong>follow these simple steps: </span>
                             <div class="faqTXTsub faqRESETaccordian faqGAP faqMARGINbottom faqPADDINGtop">
-                                <div><p>●&nbsp; On your device, open the internet. (like Safari, Chrome, or Edge)</p></div>
-                                <div><p>●&nbsp; At the top of the screen, tap the long white bar.</p></div>
+                                <div><p><strong>1. </strong>On your device, open the internet. (like Safari, Chrome, or Edge)</p></div>
+                                <div><p><strong>2. </strong> At the top of the screen, tap the long white bar.</p></div>
                                 <div><details class="faqSUBaccordian">
-                                    <summary>●&nbsp; Go to your myAccount page. Find yours here. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg></summary>
+                                    <summary><strong>3. </strong>Go to your myAccount page. Find yours here. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg></summary>
                                     <div class="faqBODYlist faqSUBindent faqTXTsub">
                                         <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use xlink:href="#AnnArborNewsSolid"></use></svg>
@@ -2757,11 +2763,11 @@ summary.faqTXTextras span {
                                         </a></div>
                                     </div>
                                 </details></div>
-                                <div class="faqMARGINbottom"><p>●&nbsp; Tap &lsquo;Go&rsquo; or &lsquo;Enter.&rsquo; That&rsquo;s it—your newspaper will open..</p></div>
+                                <div class="faqMARGINbottom"><p><strong>4. </strong> &lsquo;Go&rsquo; or &lsquo;Enter.&rsquo; That&rsquo;s it—your newspaper will open..</p></div>
                                 <span class="faqTXTanswer"><strong>Save a bookmark. </strong>Save this page to your browser bookmarks for fast, direct access anytime. </span>
-                                <div><p>●&nbsp; When the newspaper is open, look for a star ★ or “Save” button.</p></div>
-                                <div><p>●&nbsp; Tap it once to bookmark the page.</p></div>
-                                <div><p>●&nbsp; Next time, just tap the saved link—no typing needed.</p></div>
+                                <div><p><strong>1. </strong>When the newspaper is open, look for a star ★ or “Save” button.</p></div>
+                                <div><p><strong>2. </strong>Tap it once to bookmark the page.</p></div>
+                                <div><p><strong>3. </strong>Next time, just tap the saved link—no typing needed.</p></div>
                             </div>
                             <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
@@ -2794,9 +2800,9 @@ summary.faqTXTextras span {
 
                             <div class="faqGAP faqMARGINbottom">
                                 <div class="faqTXTanswer"><p><strong>Yes—this is the easiest option!</strong> follow these simple steps:</p> </div>
-                                <p class="faqTXTsub">●&nbsp; When the newspaper is open, look for a star ★ or “Save” button.</p>
-                                <p class="faqTXTsub">●&nbsp; Tap it once to bookmark the page.</p>
-                                <p class="faqTXTsub">●&nbsp; Next time, just tap the saved link—no typing needed.</p>
+                                <p class="faqTXTsub"><strong>1. </strong>When the newspaper is open, look for a star ★ or “Save” button.</p>
+                                <p class="faqTXTsub"><strong>2. </strong>Tap it once to bookmark the page.</p>
+                                <p class="faqTXTsub"><strong>3. </strong>Next time, just tap the saved link—no typing needed.</p>
                             </div>
                             <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
@@ -3872,28 +3878,6 @@ summary.faqTXTextras span {
                     </details>
                     <details>
                         <summary class="faqTXTquestion faqQUESTIONmain">
-                            How can I tip my carrier?
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>You may add a tip</strong>&nbsp; when making a one-time or recurring payment online or with a Customer Service team member on the phone.</p></div>
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
-                                <div class="faqHOVERcustserv">
-                                    <a href="#Contacts" aria-label="See More"> 
-                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use xlink:href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
-                                    </a>          
-                                </div>                         
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:customercare@mlive.com?subject=How%20can%20I%20tip%20my%20carrier%3F&body=Please%20help%20me%20give%20a%20tip%20to%20my%20Michigan%20Online%20Newspaper%20carrier." target="_blank" aria-label="Email us at customercare@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use xlink:href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
-                                </div>
-                            </div>    
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
                             How can I sign up for Easy Pay?
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use xlink:href="#faqCaret"></use></svg>
                         </summary>
@@ -4309,4 +4293,7 @@ summary.faqTXTextras span {
             </div>
         </div>
     </section>
+</div>
 </main>
+</body>
+</html>
