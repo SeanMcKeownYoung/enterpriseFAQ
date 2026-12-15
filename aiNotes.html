@@ -1,0 +1,91 @@
+Unclosed tags
+Line	Problem	Fix
+2448	<symbol id="ICONSdownload"> has no </symbol>. The browser treats the next icon (ICONSclip) as part of the download icon, so either icon can draw wrong.	Add </symbol> after its <path …/>.
+3287	<p class="faqTXTanswer"><strong>Glossary.</strong> Tap here… larger.</div>: the <p> is never closed.	Add </p> before </div>.
+Everything else is balanced: all <div>s, all 53 ``, and the sections, nav, main, head and body. Every icon your <use> tags point to exists.
+
+Errors worth fixing
+Line 2484: the magnifying-glass image goes through an Outlook Safe Links address. The src is a nam10.safelinks.protection.outlook.com/?url=… wrapper, and it contains your email address. Safe Links addresses aren't meant for embedding and can stop working. Use the real URL: https://newspaper-faq.s3.us-east-2.amazonaws.com/images/magGlassWorked.png. This image also has no alt. Since it's decorative, add alt="".
+
+Duplicate ID ICONvideo (lines 2409 and 2453). The two icons are identical, so delete the second one.
+
+8 newspaper logos are labelled "Email button" (lines 2923, 2935, and the rest of that app-download list). They show the newspaper logos, so a screen reader announces the wrong thing. Use "The Ann Arbor News logo" and so on.
+
+Duplicate properties in one rule:
+
+.faqBODYnavitem (line 246) sets -webkit-user-select twice.
+
+.faqLOGOdot (line 869) sets height: auto and then height: 18px.
+
+.faqGRIDcontactContainer (line 1696, inside @media (min-width:1750px)) sets width: 99% and then width: 100%.
+
+In each case the later value wins, so delete the earlier one.
+
+The page has no <title>, and the main <style> block sits in <body>. Move the CSS into <head> and add a title.
+
+11 <h1> elements and no <h2>. Keep one <h1> for the page and make the section headings <h2>. This helps screen readers and search engines.
+
+192 icons have tabindex="0" and 246 have aria-hidden="false", so keyboard users tab through every decorative icon. Remove tabindex from icons that aren't buttons. Where the text beside an icon already says what it means, use aria-hidden="true" and drop the role/aria-label.
+
+The video iframes allow microphone in allow=. A video player doesn't need it, so remove it.
+
+Inline styles that do nothing:
+
+style="border: 0;" on the 6 nav items repeats what .faqBODYnavitem already sets.
+
+left/top/bottom/right on <main> have no effect, because .faqALL isn't positioned.
+
+Efficiencies
+HTML
+
+Video wrappers (13 copies): each video repeats the same two long inline styles and the same ~580-character srcdoc style block. Move the styles into two classes, e.g. .faqVIDframe and .faqVIDframe iframe. That alone removes about 10 KB.
+
+Inline styles in general: 74 of them, including text-decoration:none ×12 and margin:0 !important; padding:0 !important ×9. These would be easier to maintain as utility classes.
+
+xlink:href (252 uses): it's deprecated. Plain href works in all current browsers and you already use it in the hero, so a find-and-replace makes them consistent.
+
+Unused icons: AccordianCarret and ICONcopy are defined but never used, so you can delete them.
+
+target="_blank" links: 141 of them have no rel. Add rel="noopener" as a safety habit.
+
+CSS
+
+Fonts: the hand-copied Typekit @font-face blocks plus @import of p.typekit.net do the same job as one <link rel="stylesheet" href="https://use.typekit.net/umq5keu.css"> in <head>. The @import also blocks the page from showing until it loads.
+
+Selectors defined twice: merge each pair.
+
+.faqQUESTIONwrapper summary (581, 628)
+
+.faqSUBaccordian summary svg (654, 703, and in the 768px query 660, 713)
+
+.faqEXTRAcontainer (1025, 1567)
+
+.faqEXTRAvidbtn summary (1056, 1088)
+
+.faqGRIDcontactContainer (1664, 1763)
+
+.faqCONTACTtext (1780, 1810)
+
+Rules with identical contents that can share one selector list:
+
+The tap-highlight reset on .faqALL svg/summary/a (79–89)
+
+.faqGAP and .faqBOXcontactus
+
+.faqSUBaccordian::before and ::after
+
+The Apple and Google hover rules (969/975)
+
+.faqBODYwrapper and .faqBODYnav (1536/1542)
+
+Keyframes: in two animations (around lines 2203 and 2283) the 99% and 100% steps are identical. Write them once as 99%, 100% { … }, and use background-color instead of background: linear-gradient(#c1bfb9) for a single colour.
+
+Media queries: there are about 70 @media blocks over roughly 10 breakpoints, with min-width: 768px repeated 15 times. Grouping each breakpoint's rules into one block would make the file much easier to work on. Putting the repeated colours (#404041, #c1bfb9, #969491, the hover colours) and breakpoint sizes in CSS variables would help too.
+
+!important: used 85 times. Many are there only to beat inline styles; once those move into classes, most can go.
+
+Vendor prefixes: -ms-user-select and -moz-user-select are no longer needed.
+
+0px values: things like translate(0px, 0px) rotate(0deg) scale(1, 1) can be written none or translateY(0).
+
+cqw units: used on <main> and in margins, but no element sets container-type. They fall back to the browser window's size. If that's what you want, plain vw is clearer.
