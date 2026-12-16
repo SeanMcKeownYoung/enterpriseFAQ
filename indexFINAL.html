@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
-<body>
+<body style="max-width: 100%; overflow-x: clip; -webkit-user-select: none; user-select: none;">
 <style>
 @font-face {
   font-family: "neue-haas-grotesk-display";
@@ -71,6 +71,8 @@
   border: 0;
   color: inherit;
   text-decoration: none;
+-webkit-user-select: text;
+  user-select: text;
 }
 .faqALL svg,
 .faqALL svg * {
@@ -492,7 +494,7 @@ body:has(.faqHEROtext .hoverOrange:is(:hover, :active, :focus)) .faqHEROgriditem
   letter-spacing: 0;
   line-height: 1.4;
   text-align: left;
-  text-wrap: balance;
+  text-wrap: pretty !important;
   -webkit-user-select: none;
   -moz-user-select: none;
   -ms-user-select: none;
@@ -500,6 +502,7 @@ body:has(.faqHEROtext .hoverOrange:is(:hover, :active, :focus)) .faqHEROgriditem
 }
 .faqTXTanswer strong {
   font-weight: 600;
+    text-wrap: pretty !important;
 }
 .faqTXTextras {
   font-family: "neue-haas-grotesk-display", sans-serif;
@@ -508,7 +511,6 @@ body:has(.faqHEROtext .hoverOrange:is(:hover, :active, :focus)) .faqHEROgriditem
   line-height: 1.4;
   text-align: left;
   text-wrap: balance;
-  font-size: 14px;
   -webkit-user-select: none;
   user-select: none;
 }
@@ -612,7 +614,7 @@ body:has(.faqHEROtext .hoverOrange:is(:hover, :active, :focus)) .faqHEROgriditem
   width: 90%;
   margin: 16px 0 6px 0;
 }
-.faqANSWERbox > :last-child {
+.faqANSWERbox> :last-child {
   padding-bottom: 16px;
 }
 .faqQUESTIONwrapper details::before {
@@ -943,6 +945,83 @@ summary.faqTXTextras span {
   color: #2a2a2a;
   fill: #2a2a2a;
 }
+.faqRESETcontacts details {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+.faqRESETcontacts {
+  display: flex;
+  flex-direction: column;
+}
+.faqRESETcontacts div,
+.faqRESETcontacts div a {
+  display: flex;
+}
+.faqHOVERcustserv a svg {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+}
+.faqHOVERcustserv:is(:hover, :active, :focus) a svg {
+  transform: scale(1.18);
+}
+.faqBOXcallus {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start; 
+  gap: 10px;       
+  width: fit-content;          
+  max-width: 100%;          
+  height: fit-content;
+  max-height: 30px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  list-style: none;
+}
+ .faqRESETcontacts> div {
+  width: 100%;
+  max-width: 100%;
+ }
+.faqBOXcallus::-webkit-details-marker {
+  display: none;
+}
+.faqBOXcallus> span {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 0;
+}
+.faqLOGOdot,
+.faqTOGGLEicon {
+  flex-shrink: 0;
+}
+.faqBOXcallus .faqTXTsub {
+  line-height: 1.2;
+  margin: 0;
+  padding-bottom: 0px;
+  padding-top: 0px; 
+}
+@media (min-width: 550px) {
+.faqBOXcallus .faqTXTsub {
+  padding-top: 1px; 
+}
+}
+@media (min-width: 768px) {
+.faqBOXcallus .faqTXTsub {
+  padding-top: 2px; 
+}
+}
+@media (min-width: 1024px) {
+.faqBOXcallus .faqTXTsub {
+  padding-top: 5px; 
+}
+}
+@media (max-width: 768px) {
+.faqBOXcallus> span, .faqBOXcallus {
+  gap: 5px;
+}
+}
 .faqQUESTIONwrapper details[open]:last-child::after {
   content: "";
   display: block;
@@ -951,9 +1030,6 @@ summary.faqTXTextras span {
   bottom: 0;
   background-color: transparent;
   margin-top: 12px;
-}
-.faqBOXlogofirst div {
-  margin-top: 10px;
 }
 .faqBOXlogofirst summary span {
   display: flex;
@@ -1063,13 +1139,6 @@ summary.faqTXTextras span {
   opacity: 1;
   transition: all 0.3s ease;
 }
-.faqMOBnav label {
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  transform-origin: center;
-  animation: lineSlideIn linear both;
-  animation-timeline: scroll(root);
-  animation-range: normal 30% normal 45%;
-}
 
 /* ==================== Up to 1279px ==================== */
 @media (max-width: 1279px) {
@@ -1122,7 +1191,7 @@ summary.faqTXTextras span {
     animation-timeline: scroll(root);
     animation-range: cover;
   }
-  .faqANSWERbox > :last-child {
+  .faqANSWERbox> :last-child {
     padding-bottom: 0px;
   }
   .faqQUESTIONwrapper details[open] + details:not([open]) {
@@ -1162,6 +1231,26 @@ summary.faqTXTextras span {
     flex-direction: row;
     gap: 20px;
   }
+  .faqGRIDlistcard {
+  flex-direction: row;
+  gap: 10px;
+}
+  .faqGRIDlistCONTENT p, .faqGRIDlistCONTENT i, .faqGRIDlistCONTENT strong, 
+  .faqGRIDlistcontainGrid .faqTXTsub {
+    display: inline !important;
+    margin: 0;
+    padding: 0;
+    width: auto;
+  }
+  .faqGRIDlistCONTENT p:first-child {
+    padding-bottom: 2px;
+    padding-right: 4px;
+    width: auto;
+  }
+.faqBOXcontactus .faqHOVERcustserv span strong {
+  display: block;
+  gap: 10px;
+}
   .faqQUESTIONwrapper details[open]::before {
     content: "";
     display: block;
@@ -1180,7 +1269,8 @@ summary.faqTXTextras span {
   }
   .faqASSETSbox span,
   .faqTXTsub,
-  .faqTXTsub p {
+  .faqTXTsub p,
+  .faqTXTextras {
     font-size: 12px;
   }
   .faqBODYlistapp {
@@ -1195,91 +1285,6 @@ summary.faqTXTextras span {
   .faqHIDEdescription .faqHIDEapple,
   .faqHIDEdescription .faqHIDEgoogle {
     display: none;
-  }
-  .faqMOBnav {
-    display: block;
-  }
-  .faqMOBnav .hamburgerFAQlabel {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: fixed;
-    top: 120px;
-    right: 20px;
-    width: 30px;
-    height: 21px;
-    z-index: 1001;
-    cursor: pointer;
-  }
-  .faqMOBnav .hamburgerFAQline {
-    display: block;
-    width: 100%;
-    height: 3px;
-    background-color: #a6a49f;
-    border-radius: 2px;
-    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-  .faqMOBnav .faqBODYnav {
-    display: flex;
-    position: fixed;
-    top: 0;
-    right: -100%;
-    width: 280px;
-    height: auto;
-    background-image: linear-gradient(165deg, #0d0d0d, #262626, #262626);
-    box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
-    flex-direction: column;
-    align-content: flex-start;
-    justify-content: flex-start;
-    padding: 130px 24px 40px 24px;
-    margin-bottom: 0;
-    overflow-x: hidden;
-    overflow-y: auto;
-    white-space: normal;
-    z-index: 100;
-    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-  }
-  .faqMOBnav .faqBODYnav a {
-    border: 0;
-    outline: 0;
-  }
-  .faqMOBnav .faqBODYnavitem {
-    width: 100%;
-    height: auto;
-    margin-right: 0;
-    padding: 15px 0;
-    align-items: center;
-  }
-  .faqMOBnav .faqBODYnavitem:last-child {
-    margin-right: 0;
-  }
-  .faqMOBnav .faqBODYnavitem a {
-    display: block;
-    width: 100%;
-    font-size: 18px;
-  }
-  .faqMOBnav .faqBODYnav::-webkit-scrollbar {
-    display: none;
-  }
-  .toggleFAQnavcheckbox:checked ~ .faqBODYnav {
-    right: 0;
-  }
-  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(1) {
-    transform: translateY(9px) rotate(45deg);
-    background-color: #00b7ff;
-  }
-  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(2) {
-    opacity: 0;
-    background-color: #00b7ff;
-  }
-  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(3) {
-    transform: translateY(-9px) rotate(-45deg);
-    background-color: #00b7ff;
-  }
-  .toggleFAQnavcheckbox {
-    position: absolute;
-    opacity: 0;
-    pointer-events: none;
   }
 }
 
@@ -1387,7 +1392,7 @@ summary.faqTXTextras span {
   .faqTXTanswer {
     font-size: 14px;
   }
-  .faqBODYlistitem > :first-child {
+  .faqBODYlistitem> :first-child {
     display: none;
   }
   .faqGRIDlistcontainGrid .faqGRIDlistcard {
@@ -1646,9 +1651,7 @@ summary.faqTXTextras span {
 
 /* ==================== 768px and up (tablets) ==================== */
 @media (min-width: 768px) {
-  .faqTXTextras {
-    font-size: 16px;
-  }
+
   .faqQUESTIONwrapper summary {
     gap: 10px;
   }
@@ -1677,7 +1680,7 @@ summary.faqTXTextras span {
   .faqSUBaccordian[open] summary svg {
     transform: translate(0px, 0px) rotate(90deg) scale(1, 1.2);
   }
-  .faqANSWERbox > :last-child {
+  .faqANSWERbox> :last-child {
     padding-bottom: 16px;
   }
   .faqQUESTIONwrapper details:first-of-type[open]::before {
@@ -1702,9 +1705,6 @@ summary.faqTXTextras span {
   .faqBOXcontactus div,
   .faqBOXcontactus div a {
     gap: 10px;
-  }
-  .faqMOBnav {
-    display: none;
   }
 }
 
@@ -1734,7 +1734,8 @@ summary.faqTXTextras span {
   }
   .faqASSETSbox span,
   .faqTXTsub,
-  .faqTXTsub p {
+  .faqTXTsub p,
+   .faqTXTextras {
     font-size: 16px;
   }
   .faqQUESTIONwrapper {
@@ -1770,9 +1771,6 @@ summary.faqTXTextras span {
 
 /* ==================== 1024px and up ==================== */
 @media (min-width: 1024px) {
-  .faqTXTextras {
-    font-size: 19px;
-  }
   .faqLOGOdot {
     width: 30px;
     height: 30px;
@@ -1810,7 +1808,8 @@ summary.faqTXTextras span {
   }
   .faqASSETSbox span,
   .faqTXTsub,
-  .faqTXTsub p {
+  .faqTXTsub p,
+   .faqTXTextras {
     font-size: 18px;
   }
   .faqQUESTIONwrapper {
@@ -1855,9 +1854,6 @@ summary.faqTXTextras span {
 
 /* ==================== 1280px and up (desktop) ==================== */
 @media (min-width: 1280px) {
-  .faqTXTextras {
-    font-size: 20px;
-  }
   .faqBODYwrapper {
     margin-left: calc((100cqw - 1280px) / 2 + 5%);
   }
@@ -1882,7 +1878,8 @@ summary.faqTXTextras span {
   }
   .faqASSETSbox span,
   .faqTXTsub,
-  .faqTXTsub p {
+  .faqTXTsub p,
+   .faqTXTextras {
     font-size: 20px;
   }
   .faqQUESTIONwrapper {
@@ -1940,12 +1937,8 @@ summary.faqTXTextras span {
     font-size: 16px;
   }
 }
-
 /* ==================== 1750px and up (wide screens) ==================== */
 @media (min-width: 1750px) {
-  .faqTXTextras {
-    font-size: 22px;
-  }
   .faqGRIDcontactContainer {
     grid-template-columns: repeat( auto-fit, minmax(clamp(100px, 15vw, 180px), 1fr) );
     max-width: min(calc((200px * 8) + (16px * 7)), 100%);
@@ -2287,6 +2280,593 @@ summary.faqTXTextras span {
     opacity: 0;
   }
 }
+@media (max-width: 768px) {
+  .faqQUESTIONwrapper .faqRESETaccordian .faqSUBaccordian> summary:has(> strong) {
+    --faqCaretSize: 10px;
+    --faqCaretGap: 10px;
+    display: block;        
+    position: relative;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    text-indent: 0;
+    text-wrap: pretty;
+    list-style: none;
+  }
+  .faqQUESTIONwrapper .faqRESETaccordian .faqSUBaccordian> summary:has(> strong)::-webkit-details-marker {
+    display: none;
+  }
+  .faqQUESTIONwrapper .faqRESETaccordian .faqSUBaccordian> summary:has(> strong)> strong {
+    margin-right: 0.5em;
+  }
+  .faqQUESTIONwrapper .faqRESETaccordian .faqSUBaccordian> summary:has(> strong)> .faqTOGGLEicon {
+    position: absolute;
+    left: calc(-1 * (var(--faqCaretSize) + var(--faqCaretGap)));
+    top: calc(0.7em - var(--faqCaretSize) / 2);   
+    width: var(--faqCaretSize);
+    height: var(--faqCaretSize);
+    margin: 0;
+    transform: rotate(0deg);
+    transform-origin: center;
+    transition: transform 0.3s ease-in-out;
+  }
+  .faqQUESTIONwrapper .faqRESETaccordian .faqSUBaccordian[open]> summary:has(> strong)> .faqTOGGLEicon {
+    transform: rotate(90deg);
+  }
+  .faqQUESTIONwrapper .faqRESETaccordian,
+  .faqQUESTIONwrapper .faqRESETaccordian p,
+  .faqQUESTIONwrapper .faqRESETaccordian .faqSUBaccordian .faqBODYlist {
+    text-align: left;
+    text-indent: 0;
+  }
+}
+@media (550px <= width <= 768px) {
+  .faqQUESTIONwrapper .faqRESETaccordian .faqSUBaccordian> summary:has(> strong) {
+    --faqCaretSize: 12px;   
+  }
+}
+/* ==================== Logo + text + caret rows (faqEXTRAcontainer & faqRESETcontacts) ====================
+   One shared row system so every logo, text block and caret lines up:
+   - every logo is the same size and sits the same distance (--faqGap) from its text
+   - text starts at the same x in every row and may use 100% of the container's width
+   - logo, first line of text and caret share one vertical midpoint; extra lines wrap below
+   - the caret sits exactly --faqCaretGap (10px) after the text
+   Tweak the variables below; everything else is derived from them. */
+.faqALL .faqEXTRAcontainer,
+.faqALL .faqRESETcontacts {
+  --faqIcon: 18px;        /* logo size, matches .faqLOGOdot */
+  --faqFS: 12px;          /* text size, matches .faqTXTsub / .faqTXTextras */
+  --faqLH: 1.3;           /* one line-height for every row */
+  --faqGap: 6px;          /* logo -> text */
+  --faqCaret: 10px;       /* caret size, matches .faqTOGGLEicon */
+  --faqCaretGap: 10px;    /* text -> caret */
+  --faqLine: calc(var(--faqFS) * var(--faqLH));
+  --faqRow: max(var(--faqIcon), var(--faqLine));
+  --faqIconNudge: calc((var(--faqRow) - var(--faqIcon)) / 2);
+  --faqTextNudge: calc((var(--faqRow) - var(--faqLine)) / 2);
+  --faqCaretNudge: calc((var(--faqRow) - var(--faqCaret)) / 2);
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (min-width: 550px) {
+  .faqALL .faqEXTRAcontainer,
+  .faqALL .faqRESETcontacts {
+    --faqIcon: 20px;
+    --faqGap: 8px;
+    --faqCaret: 12px;
+  }
+}
+@media (min-width: 768px) {
+  .faqALL .faqEXTRAcontainer,
+  .faqALL .faqRESETcontacts {
+    --faqIcon: 24px;
+    --faqFS: 16px;
+    --faqGap: 10px;
+  }
+}
+@media (min-width: 1024px) {
+  .faqALL .faqEXTRAcontainer,
+  .faqALL .faqRESETcontacts {
+    --faqIcon: 30px;
+    --faqFS: 18px;
+  }
+}
+@media (min-width: 1280px) {
+  .faqALL .faqEXTRAcontainer,
+  .faqALL .faqRESETcontacts {
+    --faqFS: 20px;
+  }
+}
+
+/* The row: logo + text (+ extras) */
+.faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div,
+.faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary,
+.faqALL .faqRESETcontacts .faqHOVERcustserv > a,
+.faqALL .faqRESETcontacts .faqBOXcallus > span,
+.faqALL .faqRESETcontacts .faqHOVERemail > a,
+.faqALL .faqRESETcontacts .faqBODYlist > div > a {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  justify-content: flex-start;
+  gap: var(--faqGap);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+  font-size: var(--faqFS);
+  line-height: var(--faqLH);
+}
+.faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary {
+  position: relative;
+  width: 100% !important;
+}
+
+/* The logo: fixed size, centred on the first line of text */
+.faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div > .faqLOGOdot,
+.faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary > .faqLOGOdot,
+.faqALL .faqRESETcontacts .faqHOVERcustserv > a > .faqLOGOdot,
+.faqALL .faqRESETcontacts .faqBOXcallus > span > .faqLOGOdot,
+.faqALL .faqRESETcontacts .faqHOVERemail > a > .faqLOGOdot,
+.faqALL .faqRESETcontacts .faqBODYlist > div > a > .faqLOGOdot {
+  display: block;
+  flex: 0 0 var(--faqIcon);
+  width: var(--faqIcon);
+  height: var(--faqIcon);
+  align-self: flex-start;
+  margin: var(--faqIconNudge) 0 0 0;
+  padding: 0;
+}
+
+/* The text: left aligned, fills the rest of the row, first line centred on the logo */
+.faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div > p,
+.faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div > .faqEXTRApdflinks,
+.faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary > span,
+.faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary > .vidFAQfullbtn,
+.faqALL .faqRESETcontacts .faqHOVERcustserv > a > span,
+.faqALL .faqRESETcontacts .faqBOXcallus > span > span,
+.faqALL .faqRESETcontacts .faqHOVERemail > a > span,
+.faqALL .faqRESETcontacts .faqBODYlist > div > a > span {
+  flex: 0 1 auto;
+  min-width: 0;
+  align-self: flex-start;
+  margin: 0;
+  padding: var(--faqTextNudge) 0 0 0;
+  font-size: var(--faqFS);
+  line-height: var(--faqLH);
+  text-align: left;
+  text-indent: 0;
+  text-wrap: wrap;      /* fill each line before breaking, so the top line runs close to the caret */
+}
+.faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary > .vidFAQfullbtn {
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* Phone summary: text + caret, caret 10px after the text on the first line */
+.faqALL .faqRESETcontacts summary.faqBOXcallus {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: var(--faqCaretGap);
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  text-indent: 0;
+}
+.faqALL .faqRESETcontacts summary.faqBOXcallus > span {
+  flex: 0 1 auto;
+}
+.faqALL .faqRESETcontacts summary.faqBOXcallus > .faqTOGGLEicon {
+  display: block;
+  flex: 0 0 var(--faqCaret);
+  width: var(--faqCaret);
+  height: var(--faqCaret);
+  align-self: flex-start;
+  margin: var(--faqCaretNudge) 0 0 0;
+  transform: rotate(0deg) scale(1, 1);
+  transform-origin: center;
+  transition: transform 0.3s ease-in-out;
+}
+.faqALL .faqRESETcontacts details[open] > summary.faqBOXcallus > .faqTOGGLEicon {
+  transform: rotate(90deg) scale(1, 1.2);
+}
+
+/* Email row: logo starts at the same x as the other rows (9px padding + 1px border = the -10px margin),
+   and the row can use the full container width */
+.faqALL .faqRESETcontacts .faqHOVERemail {
+  box-sizing: border-box;
+  width: calc(100% + 10px);
+  max-width: none;
+  padding-left: 9px;
+}
+
+/* Video "X" overlay: always centred on the logo, at every size */
+.faqALL .faqEXTRAcontainer details[open] > summary::before {
+  content: "\2715";
+  position: absolute;
+  left: 0;
+  top: var(--faqIconNudge);
+  width: var(--faqIcon);
+  height: var(--faqIcon);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  font-size: calc(var(--faqIcon) * 0.65);
+  line-height: 1;
+  color: #f8f5f0;
+  z-index: 500;
+  pointer-events: none;
+}
+.faqBOXcallus .faqTXTsub {
+display: inline;}
+.faqBOXcallus .faqTXTsub .faqTOGGLEicon {
+display: inline;
+}
+.faqBOXcallus .faqTXTsub svg {
+transform: translateY(1px);
+margin-left: 2px;
+}   
+.faqRESETcontacts details[open] .faqBOXcallus .faqTXTsub svg {
+transform: rotate(90deg);
+transform-origin: 3px 5.5px;
+margin-bottom: 2px;
+margin-left: 4px;
+transform-box: fill-box;
+transition: transform 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+}      
+.faqEXTRAvidbtn .faqTXTextras {
+margin-bottom: 20px !important;
+}
+.faqEXTRAvidbtn .faqTXTextras span {
+  text-wrap: balance !important;
+}
+.faqMOBbreak {
+  text-wrap: balance !important; 
+}
+.faqMOBbreak p {
+  display: inline;
+}
+@media (max-width: 768px) {
+  .faqEXTRAvidbtn .faqTXTextras {
+    margin-bottom: 10px !important;
+  }
+  .faqMOBbreak p {
+    display: block;
+    margin-bottom: 10px;
+    text-wrap: balance; 
+  }
+  .faqMOBbreak p:last-of-type {
+    margin-bottom: 20px;
+  }
+}
+.faqEXTRApdfbtn:hover div svg {transform-origin: center; animation: rotateBackAndForth90 0.5s ease-in-out infinite;}
+@keyframes rotateBackAndForth90 {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(90deg);
+  }
+}
+.faqEXTRAvidbtn:hover summary svg {
+  transform-origin: center;
+  animation: rotateBackAndForth45 1.2s ease-in-out infinite;
+}
+@keyframes rotateBackAndForth45 {
+  0% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-60deg); 
+  }
+  40%, 100% {
+    transform: rotate(0deg); 
+  }
+}
+.faqBOXcallus:hover span svg {
+  transform-origin: center;
+  animation: phonejiggle 1.2s ease-in-out infinite;
+}
+
+@keyframes phonejiggle {
+  0% {
+    transform: rotate(0deg);
+  }
+  6% {
+    transform: rotate(-16deg);
+  }
+  12% {
+    transform: rotate(16deg);
+  }
+  18% {
+    transform: rotate(-16deg);
+  }
+  24% {
+    transform: rotate(16deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  36% {
+    transform: rotate(10deg);
+  }
+  42%, 100% {
+    transform: rotate(0deg); 
+  }
+}
+.faqHOVERemail:hover a svg {
+  transform-origin: center;
+  animation: rotateForthAndBack45 0.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@keyframes rotateForthAndBack45 {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(60deg);
+  }
+}
+.faqBODYlist:not(:has(a.faqSHOWgoogle, a.faqSHOWapple)):hover div .faqLOGOdot {
+  fill: #cccccc;
+  color: #cccccc;
+}
+.faqBODYlistapp:hover .faqBODYlistitem {
+  filter: opacity(50%);
+}
+.faqBODYlistapp .faqBODYlistitem:hover {
+  filter: opacity(100%);
+}
+.faqBODYred .faqBODYlist div:not(:has(a.faqSHOWgoogle, a.faqSHOWapple)):hover a svg {
+  fill: #ff5e5e !important;
+  background-color: #404041 !important;
+  color: #ff5e5e;
+}
+.faqBODYgold .faqEXTRAvidbtn:hover summary .faqLOGOdot, 
+.faqBODYgold .faqEXTRApdfbtn:hover div .faqLOGOdot, 
+.faqBODYgold .faqHOVERcustserv:hover a .faqLOGOdot, 
+.faqBODYgold .faqBOXcallus:hover span .faqLOGOdot, 
+.faqBODYgold .faqHOVERemail:hover a .faqLOGOdot,
+.faqBODYgold .faqBODYlist div:hover .faqLOGOdot {
+fill: #f7be00 !important; background-color: #404041 !important; color: #f7be00 !important;
+}
+.faqBODYred .faqEXTRAvidbtn:hover summary .faqLOGOdot, 
+.faqBODYred .faqEXTRApdfbtn:hover div .faqLOGOdot, 
+.faqBODYred .faqHOVERcustserv:hover a .faqLOGOdot, 
+.faqBODYred .faqBOXcallus:hover span .faqLOGOdot, 
+.faqBODYred .faqHOVERemail:hover a .faqLOGOdot,
+.faqBODYred .faqBODYlist div:hover a:not(.faqSHOWgoogle, .faqSHOWapple) svg,
+.faqBODYred .faqBODYlistapp .faqBODYlistitem:hover > svg:first-of-type {
+fill: #ff5e5e !important; background-color: #404041 !important; color: #ff5e5e; 
+}
+.faqBODYgreen .faqEXTRAvidbtn:hover summary .faqLOGOdot, 
+.faqBODYgreen .faqEXTRApdfbtn:hover div .faqLOGOdot, 
+.faqBODYgreen .faqHOVERcustserv:hover a .faqLOGOdot, 
+.faqBODYgreen .faqBOXcallus:hover span .faqLOGOdot, 
+.faqBODYgreen .faqHOVERemail:hover a .faqLOGOdot,
+.faqBODYgreen .faqBODYlist div:hover a .faqLOGOdot {
+fill: #84cc16 !important; background-color: #404041 !important; color: #84cc16 !important; 
+}
+.faqBODYviolet .faqEXTRAvidbtn:hover summary .faqLOGOdot, 
+.faqBODYviolet .faqEXTRApdfbtn:hover div .faqLOGOdot, 
+.faqBODYviolet .faqHOVERcustserv:hover a .faqLOGOdot, 
+.faqBODYviolet .faqBOXcallus:hover span .faqLOGOdot, 
+.faqBODYorange .faqHOVERemail:hover a .faqLOGOdot,
+.faqBODYorange .faqBODYlist div:hover .faqLOGOdot {
+fill: #bc69ff !important; background-color: #f8f5f0 !important; color: #bc69ff !important; 
+}
+.faqBODYorange .faqEXTRAvidbtn:hover summary .faqLOGOdot, 
+.faqBODYorange .faqEXTRApdfbtn:hover div .faqLOGOdot, 
+.faqBODYorange .faqHOVERcustserv:hover a .faqLOGOdot, 
+.faqBODYorange .faqBOXcallus:hover span .faqLOGOdot, 
+.faqBODYorange .faqHOVERemail:hover a .faqLOGOdot,
+.faqBODYorange .faqBODYlist div:hover .faqLOGOdot {
+fill: #ff8819 !important; background-color: #404041 !important; color: #ff8819 !important; 
+}
+@media (min-width: 768px) {
+  .faqMOBnav {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  .faqMOBnav {
+    display: block;
+  }
+  .toggleFAQnavcheckbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .faqMOBnav .hamburgerFAQlabel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    width: 30px;
+    height: 21px;
+    z-index: 1001;
+    cursor: pointer;
+    transform-origin: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    animation: lineSlideIn linear both;
+    animation-timeline: scroll(root);
+    animation-range: cover -10%;
+  }
+  .faqMOBnav .hamburgerFAQline {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #a6a49f;
+    border-radius: 2px;
+    transform-origin: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    animation: mobTopColor linear both;
+    animation-timeline: scroll(root);
+    animation-range: cover -10%;
+  }
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+    background-color: #00b7ff !important;
+  }
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(2) {
+    opacity: 0;
+    background-color: #00b7ff !important;
+  }
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+    background-color: #00b7ff !important;
+  }
+  .faqMOBnav .faqBODYnav {
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 186px;
+    height: auto;
+    padding: 130px 24px 40px 24px;
+    margin-bottom: 0;
+    background-image: linear-gradient(
+      165deg,
+      rgba(92, 92, 92, 0.8),
+      rgba(38, 38, 38, 0.8),
+      rgba(38, 38, 38, 0.8)
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom-left-radius: 20px;
+    box-shadow: -4px 6px 16px rgba(0, 0, 0, 0.35);
+    overflow-x: hidden;
+    overflow-y: auto;
+    white-space: normal;
+    color: #fcfaf8;
+    z-index: 100;
+    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+  .faqMOBnav .faqBODYnav::-webkit-scrollbar {
+    display: none;
+  }
+  .toggleFAQnavcheckbox:checked ~ .faqBODYnav {
+    right: 0;
+  }
+  .faqMOBnav .faqBODYnavitem {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-right: 0;
+    padding: 5px 0;
+    font-size: 14px;
+    text-align: right;
+  }
+  .faqMOBnav .faqBODYnav a,
+  .faqMOBnav .hoverHow,
+  .faqMOBnav .hoverHow a {
+    border: 0;
+    outline: 0;
+    color: #fcfaf8;
+    transition: color 0.3s ease, text-shadow 0.5s ease-in-out;
+  }
+  .faqMOBnav .faqBODYnav:is(:hover, :active, :focus-within),
+  .faqMOBnav .faqBODYnav:is(:hover, :active, :focus-within) a {
+    color: #f8f8fc !important;
+    filter: opacity(100%) !important;
+    text-shadow: 0 0 30px #383838 !important;
+    transition: color 0.3s ease, text-shadow 0.5s ease-in-out;
+  }
+  .faqMOBnav .faqBODYnav .hoverHow:is(:hover, :active, :focus-within),
+  .faqMOBnav .faqBODYnav .hoverHow:is(:hover, :active, :focus-within) a {
+    color: #fcfaf8 !important;
+    text-shadow: 0 0 30px #383838 !important;
+  }
+  .faqMOBnav .hoverBlue   { --glow-color: #00b7ff; }
+  .faqMOBnav .hoverGold   { --glow-color: #f7be00; }
+  .faqMOBnav .hoverRed    { --glow-color: #ff5e5e; }
+  .faqMOBnav .hoverGreen  { --glow-color: #84cc16; }
+  .faqMOBnav .hoverViolet { --glow-color: #bc69ff; }
+  .faqMOBnav .hoverOrange { --glow-color: #ff8819; }
+  .faqMOBnav .faqBODYnav:has(.hoverGold:is(:hover, :active, :focus-within))   { --glow-color: #f7be00; }
+  .faqMOBnav .faqBODYnav:has(.hoverRed:is(:hover, :active, :focus-within))    { --glow-color: #ff5e5e; }
+  .faqMOBnav .faqBODYnav:has(.hoverGreen:is(:hover, :active, :focus-within))  { --glow-color: #84cc16; }
+  .faqMOBnav .faqBODYnav:has(.hoverViolet:is(:hover, :active, :focus-within)) { --glow-color: #bc69ff; }
+  .faqMOBnav .faqBODYnav:has(.hoverOrange:is(:hover, :active, :focus-within)) { --glow-color: #ff8819; }
+  .faqMOBnav .faqBODYnav .faqBODYnavitem[class*="hover"]:not(.hoverHow):is(:hover, :active, :focus-within) a,
+  .faqMOBnav .faqBODYnav:has(.faqBODYnavitem[class*="hover"]:not(.hoverHow, .hoverBlue):is(:hover, :active, :focus-within)) .hoverHow a {
+    color: var(--glow-color) !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 30px var(--glow-color) !important;
+  }
+}
+@keyframes mobTopColor {
+  22% {
+    background-color: #262626;
+  }
+  25% {
+    background-color: #a6a49f;
+  }
+}
+  /* Toggle button sits right below the 50px grid (20px top + 50px height + 16px gap) */
+  .faqMOBnav .hamburgerFAQlabel {
+    top: 86px;
+    right: 20px;
+  }
+
+  /* 20px top padding for the grid; 45px bottom margin on grid leaves room for the X */
+  .faqMOBnav .faqBODYnav {
+    padding: 20px 20px 40px 24px;
+  }
+
+  /* 50px x 50px 3x3 logo grid */
+  .faqMOBnav .faqHEROgrid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 2px;
+    width: 50px;
+    height: 50px;
+    margin-left: auto;
+    margin-bottom: 45px;
+    flex-shrink: 0;
+  }
+
+  .faqMOBnav .faqHEROgriditem {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .faqMOBnav .faqHEROgriditem svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    fill: #fcfaf8;
+  }
+
 </style>
 <div style="display: none;">
         <svg xmlns="http://www.w3.org/2000/svg">
@@ -2359,14 +2939,27 @@ summary.faqTXTextras span {
     <span class="hamburgerFAQline"></span>
   </label>
   <nav class="faqBODYnav" aria-label="Section: Register">
+    <div class="faqHEROgrid">
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="true" role="img" aria-label="Box"><use href="#Box"/></svg></div>
+    </div>
     <div class="faqBODYnavitem hoverBlue" style="border: 0;"><a href="#Home">Home</a></div>
-    <div class="faqBODYnavitem hoverGold" style="border: 0;"><a href="#Register">How do I register/sign in?</a></div>
-    <div class="faqBODYnavitem hoverRed" style="border: 0;"><a href="#Access">How do I access the paper?</a></div>
-    <div class="faqBODYnavitem hoverGreen" style="border: 0;"><a href="#Navigate">How do I navigate the paper?</a></div>
-    <div class="faqBODYnavitem hoverViolet" style="border: 0;"><a href="#Account">How do I manage my account?</a></div>
-    <div class="faqBODYnavitem hoverOrange" style="border: 0;"><a href="#Contacts">How do I get help?</a></div>
+    <div class="faqBODYnavitem hoverHow" style="border: 0;"><a>How do I </a></div>
+    <div class="faqBODYnavitem hoverGold" style="border: 0;"><a href="#Register">register/sign in?</a></div>
+    <div class="faqBODYnavitem hoverRed" style="border: 0;"><a href="#Access">access the paper?</a></div>
+    <div class="faqBODYnavitem hoverGreen" style="border: 0;"><a href="#Navigate">navigate the paper?</a></div>
+    <div class="faqBODYnavitem hoverViolet" style="border: 0;"><a href="#Account">manage my account?</a></div>
+    <div class="faqBODYnavitem hoverOrange" style="border: 0;"><a href="#Contacts">get help?</a></div>
   </nav>
 </div>
+
 <main class="faqALL" style="width: 105cqw; display: flex; flex-direction: column; left: 0; top: 0; bottom: 0; right: 0; transform: translateX(-5%); overflow: hidden;">
 <header class="faqARTcontainer noFAQselect" style="pointer-events: none; touch-action: none;">
     <div class="faqARTwrapper">
@@ -2424,12 +3017,12 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <span class="faqTXTanswer"><strong>If you're a Subscriber, </strong>follow these simple steps: </span>
+                            <span class="faqTXTanswer"><strong>If you're a Subscriber, </strong>follow&nbsp;these&nbsp;simple&nbsp;steps:</span>
                             <div class="faqTXTsub faqRESETaccordian faqGAP faqPADDINGtop">
-                                <div><p><strong>1.&ensp;</strong>On your device, open the internet. <i>(like Safari, Chrome, or Edge)</i></p></div>
+                                <div><p><strong>1.&ensp;</strong>On your device, open the internet. <i>(like&nbsp;Safari,&nbsp;Chrome,&nbsp;or&nbsp;Edge)</i></p></div>
                                 <div><p><strong>2.&ensp;</strong>At the top of the screen, tap the long white bar.</p></div>
                                 <div><details class="faqSUBaccordian">
-                                    <summary><strong>3.</strong>Go to your myAccount page. Find yours here. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></summary>
+                                    <summary><strong>3.</strong>Go to your myAccount page. Find&nbsp;yours&nbsp;here.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></summary>
                                     <div class="faqBODYlist faqSUBindent faqTXTsub">
                                         <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
@@ -2466,7 +3059,7 @@ summary.faqTXTextras span {
                                     </div>
                                 </details></div>
                                 <div><p><strong>4.&ensp;</strong>Tap Go or Enter to open the page.</p></div>
-                                <div><p><strong>5.&ensp;</strong>Tap on “REGISTER.” Once registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or friends email addresses!</p></div>
+                                <div><p><strong>5.&ensp;</strong>Tap on “REGISTER.” Once registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or friends&nbsp;email&nbsp;addresses!</p></div>
                             </div>
                             <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
@@ -2506,10 +3099,10 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <span class="faqTXTanswer"><strong>With Family Share </strong>you can add up to four more individual logins at no extra cost. Here's how. </span>
+                            <span class="faqTXTanswer"><strong>With Family Share </strong>you can add up to four more individual logins at no extra cost. Here's&nbsp;how.</span>
                             <div class="faqTXTsub faqRESETaccordian faqGAP faqMARGINbottom faqPADDINGtop">
                                 <div><details class="faqSUBaccordian">
-                                    <summary><strong>1.</strong>Go to your myAccount page. Find yours here and click or tap it. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></summary>
+                                    <summary><strong>1.</strong>Go to your myAccount page. Find&nbsp;yours&nbsp;here&nbsp;and&nbsp;click&nbsp;or&nbsp;tap&nbsp;it. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></summary>
                                     <div class="faqBODYlist faqSUBindent faqTXTsub">
                                         <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
@@ -2545,11 +3138,10 @@ summary.faqTXTextras span {
                                         </a></div>
                                     </div>
                                 </details></div>
-                                <div><p><strong>2.&ensp;</strong>Click or tap the large &lsquo;REGISTER&rsquo; button. Once registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or friends email addresses!</p></div>
+                                <div><p><strong>2.&ensp;</strong>Click or tap the large &lsquo;REGISTER&rsquo; button. Once&nbsp;registered, your subscription will be activated and you&rsquo;ll have immediate access to the online newspaper. Remember you can add up to four additional family or&nbsp;friends&nbsp;email&nbsp;addresses!</p></div>
                                 <div><p><strong>3.&ensp;</strong>Enter each family member&rsquo;s email address.</p></div>
                                 <div><p><strong>4.&ensp;</strong>Create a password for each additional member. <i>*Repeat this process separately for each person.</i></p></div>
-                                <div><p><strong>5.&ensp;</strong>Choose the second look-up option from the dropdown and enter it below.</p></div>
-                                
+                                <div><p><strong>5.&ensp;</strong>Choose the second look-up option from the dropdown and enter&nbsp;it&nbsp;below.</p></div>
                             </div>
                             <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
@@ -2563,11 +3155,10 @@ summary.faqTXTextras span {
                                         </span>
                                     </div>
                                 </div>
-
                                 <details class="faqEXTRAvidbtn">
                                     <summary class="faqTXTextras">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Video icon"><use href="#ICONvideo"></use></svg>
-                                            <span><strong>Watch.&nbsp;&nbsp;</strong>How do I share access with family and friends?</span>
+                                            <span><strong>Watch.&nbsp;&nbsp;</strong>How do I share access with family&nbsp;and&nbsp;friends?</span>
                                             <a href="https://share.synthesia.io/embeds/videos/79a63be3-3c0f-4f51-8e23-eea0b2677916" target="_blank" rel="noopener noreferrer" class="vidFAQfullbtn"><span>Full Screen View</span></a>
                                     </summary>
                                     <div style="position: relative; overflow: hidden; padding-top: 56.25%;">
@@ -2591,7 +3182,7 @@ summary.faqTXTextras span {
                         </summary>
                         <div class="faqANSWERbox">
                           <div class="faqGAP faqMARGINbottom">
-                            <div><p class="faqTXTanswer"><strong>Through the browser,</strong> please ensure you sign in at the top-right corner of the webpage with your subscription email address and password.</p></div>
+                            <div><p class="faqTXTanswer"><strong>Through the browser,</strong> please ensure you sign in at the top-right corner of the&nbsp;webpage&nbsp;with&nbsp;your&nbsp;subscription email&nbsp;address&nbsp;and&nbsp;password.</p></div>
                             <div><p class="faqTXTanswer"><strong>Through the App,</strong> tap on the menu on the top-right corner to sign in under “Account”. </p></div>   
                           </div>
 
@@ -2634,25 +3225,66 @@ summary.faqTXTextras span {
                         </summary>
                         <div class="faqANSWERbox">
                           <div class="faqGAP faqMARGINbottom">
-                            <div><p class="faqTXTanswer"><strong>If accessing through the browser,</strong> please ensure you sign in at the top-right corner of the webpage (blue sign in button) with your subscription email address and password.</p></div>
-                            <div><p class="faqTXTanswer"><strong>If accessing through the App,</strong> tap on the menu ☰ on the top-right corner to sign in under “Account”.</p></div>
-                            <div><p class="faqTXTanswer"><strong>If you run into trouble,</strong> please call or email Customer Service and a team member will assist you. </p></div> 
-                          </div>
-
-                            <hr class="faqHR">
-
-                            <div class="faqTXTanswer faqBOXcontactus">
+                            <div><p class="faqTXTanswer"><strong>If accessing through the browser,</strong> please ensure you sign in at the top-right corner of the webpage (blue sign in button) with your subscription email&nbsp;address&nbsp;and&nbsp;password.</p></div>
+                            <div><p class="faqTXTanswer"><strong>If accessing through the App,</strong> tap on the menu ☰ on&nbsp;the&nbsp;top-right&nbsp;corner&nbsp;to&nbsp;sign&nbsp;in&nbsp;under&nbsp;“Account”.</p></div>
+                            <div><p class="faqTXTanswer"  style="margin-bottom: 10px;"><strong>If you run into trouble,</strong> please call or email Customer Service and&nbsp;a&nbsp;team&nbsp;member&nbsp;will&nbsp;assist&nbsp;you.</p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus">
                                 <div class="faqHOVERcustserv">
                                     <a href="#Contacts" aria-label="See More"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
                                     </a>          
-                                </div>                       
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=I'm%20having%20trouble%20logging%20in.%20Please%20help.&body=Please%20help%20me%20log%20in%20to%20my%20Michigan%20Online%20Newspaper.%20" target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
                                 </div>
-                            </div>     
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent" style="padding-left: 20px;">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=I'm%20having%20trouble%20logging%20in.%20Please%20help.&body=Please%20help%20me%20log%20in%20to%20my%20Michigan%20Online%20Newspaper.%20" target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>  
+                          </div>  
                         </div>
                     </details>                  
                 </div>
@@ -2678,12 +3310,12 @@ summary.faqTXTextras span {
                         </summary>
 
                         <div class="faqANSWERbox">
-                            <span class="faqTXTanswer"><strong>If you're a Subscriber, </strong>follow these simple steps: </span>
+                            <span class="faqTXTanswer"><strong>If you're a Subscriber, </strong>follow&nbsp;these&nbsp;simple&nbsp;steps:</span>
                             <div class="faqTXTsub faqRESETaccordian faqGAP faqMARGINbottom faqPADDINGtop">
-                                <div><p><strong>1.&ensp;</strong>On your device, open the internet. (like Safari, Chrome, or Edge)</p></div>
+                                <div><p><strong>1.&ensp;</strong>On your device, open the internet. (like&nbsp;Safari,&nbsp;Chrome,&nbsp;or&nbsp;Edge)</p></div>
                                 <div><p><strong>2.&ensp;</strong>At the top of the screen, tap the long white bar.</p></div>
                                 <div><details class="faqSUBaccordian">
-                                    <summary><strong>3.</strong>Go to your myAccount page. Find yours here. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></summary>
+                                    <summary><strong>3.</strong>Go to your myAccount page. Find&nbsp;yours&nbsp;here. <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></summary>
                                     <div class="faqBODYlist faqSUBindent faqTXTsub">
                                         <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
@@ -2720,7 +3352,7 @@ summary.faqTXTextras span {
                                     </div>
                                 </details></div>
                                 <div class="faqMARGINbottom"><p><strong>4.&ensp;</strong> &lsquo;Go&rsquo; or &lsquo;Enter.&rsquo; That&rsquo;s it—your newspaper will open..</p></div>
-                                <span class="faqTXTanswer"><strong>Save a bookmark. </strong>Save this page to your browser bookmarks for fast, direct access anytime. </span>
+                                <span class="faqTXTanswer"><strong>Save a bookmark. </strong>Save this page to your browser bookmarks for fast, direct&nbsp;access&nbsp;anytime. </span>
                                 <div><p><strong>1.&ensp;</strong>When the newspaper is open, look for a star ★ or “Save” button.</p></div>
                                 <div><p><strong>2.&ensp;</strong>Tap it once to bookmark the page.</p></div>
                                 <div><p><strong>3.&ensp;</strong>Next time, just tap the saved link—no typing needed.</p></div>
@@ -2759,13 +3391,13 @@ summary.faqTXTextras span {
                     </details>
                     <details>
                         <summary class="faqTXTquestion faqQUESTIONmain">
-                            Can I save the website so I don&rsquo;t have to type it every day?
+                            Can I save the website so I don&rsquo;t have to type&nbsp;it&nbsp;every&nbsp;day?
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
 
                             <div class="faqGAP faqMARGINbottom">
-                                <div class="faqTXTanswer"><p><strong>Yes—this is the easiest option!</strong> follow these simple steps:</p> </div>
+                                <div class="faqTXTanswer"><p><strong>Yes—this is the easiest option!</strong> follow&nbsp;these&nbsp;simple&nbsp;steps:</p> </div>
                                 <p class="faqTXTsub"><strong>1. </strong>When the newspaper is open, look for a star ★ or “Save” button.</p>
                                 <p class="faqTXTsub"><strong>2. </strong>Tap it once to bookmark the page.</p>
                                 <p class="faqTXTsub"><strong>3. </strong>Next time, just tap the saved link—no typing needed.</p>
@@ -2785,7 +3417,7 @@ summary.faqTXTextras span {
                                 <details class="faqEXTRAvidbtn">
                                     <summary class="faqTXTextras">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Video icon"><use href="#ICONvideo"></use></svg>
-                                            <span><strong>Watch.&nbsp;&nbsp;</strong>How to save the website for easy access.</span>
+                                            <span><strong>Watch.&nbsp;&nbsp;</strong>How to save the website for&nbsp;easy&nbsp;access.</span>
                                             <a href="https://share.synthesia.io/embeds/videos/742cc02b-daaf-4d15-932a-5fa326dbbc8a" target="_blank" rel="noopener noreferrer" class="vidFAQfullbtn"><span>Full Screen View</span></a>
                                     </summary>
                                     <div style="position: relative; overflow: hidden; padding-top: 56.25%;">
@@ -2808,7 +3440,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div class="faqTXTanswer"><p><strong>Please visit the App Store</strong> on your device and search for our online newspaper app or tap on your newspaper from the list below. Select from the Apple App Store or the Google Play Store, then download the app and sign in to enjoy the best reading experience!</p> </div>
+                            <div class="faqTXTanswer faqMOBbreak"><p style="text-wrap: balance;"><strong>Please visit the App Store</strong> on your device and search for our online newspaper app or tap on your newspaper from the list below.&nbsp;&nbsp;</p> <p style="text-wrap: balance;">Select from the Apple App Store or the Google Play Store, then download the app and sign in to enjoy the&nbsp;best&nbsp;reading&nbsp;experience!</p> </div>
                             <div class="faqTXTsub faqBODYlistapp faqBODYlist">
                                 <div class="faqBODYlistitem">
                                     <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
@@ -2911,11 +3543,11 @@ summary.faqTXTextras span {
                     </details>
                     <details>
                         <summary class="faqTXTquestion faqQUESTIONmain">
-                            I didn&rsquo;t receive my daily email. Can I still read the newspaper?
+                            I didn&rsquo;t receive my daily email. Can&nbsp;I&nbsp;still&nbsp;read&nbsp;the&nbsp;newspaper?
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div class="faqTXTanswer"><p><strong>Yes! </strong> You can always read today's newspaper, even without the email. Go directly to your newspaper by selecting yours from the list below.</p> 
+                            <div class="faqTXTanswer"><p><strong>Yes! </strong> You can always read today's newspaper, even without the email. Go directly to your newspaper by selecting&nbsp;yours&nbsp;from&nbsp;the&nbsp;list&nbsp;below.</p> 
                             </div>
                                     <div class="faqBODYlist faqTXTsub" style="padding-top: 10px;">
                                         <div><a href="https://reader.aa.mlive.com" target="_blank" aria-label="myAccount.mlive.com/aa">
@@ -2952,20 +3584,64 @@ summary.faqTXTextras span {
                                         </a></div>
                                     </div>   
                             <hr class="faqHR">
-                            <div><p class="faqTXTanswer" style="margin: 20px 0;"><strong>If you'd like to start receiving the daily email to your inbox again,</strong> please contact customer service. </p></div>  
-                            <div class="faqTXTanswer faqBOXcontactus">
+                            <div><p class="faqTXTanswer" style="margin: 20px 0;"><strong>If you'd like to start receiving the daily email to your inbox again,</strong> please call or email Customer Service and&nbsp;a&nbsp;team&nbsp;member&nbsp;will&nbsp;assist&nbsp;you. </p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus">
                                 <div class="faqHOVERcustserv">
                                     <a href="#Contacts" aria-label="See More"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
                                     </a>          
-                                </div>                         
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=Please%20restart%20my%20Daily%20email&body=I'd%20like%20to%20start%20receiving%20my%20Michigan%20Online%20Newspaper%20Daily%20email%20to%20my%20inbox%20again." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
                                 </div>
-                            </div>                    
-                            </div>     
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=Please%20restart%20my%20Daily%20email&body=I'd%20like%20to%20start%20receiving%20my%20Michigan%20Online%20Newspaper%20Daily%20email%20to%20my%20inbox%20again." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>  
+                        </div>     
                     </details>
                     <details>
                         <summary class="faqTXTquestion faqQUESTIONmain">
@@ -2973,7 +3649,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer" style="margin-bottom: 5px;"><strong>The email is a helpful reminder that your newspaper is ready.</strong> <br>It includes a shortcut link. But it is not required to read your newspaper</p> </div>
+                            <div><p class="faqTXTanswer" style="margin-bottom: 5px;"><strong>The email is a helpful reminder that your newspaper is ready.</strong> <br>It includes a shortcut link. But it is not required&nbsp;to&nbsp;read&nbsp;your&nbsp;newspaper</p> </div>
                             <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
                                 <div class="faqEXTRApdfbtn">
@@ -3012,7 +3688,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div class="faqTXTanswer"><p><strong>No problem! </strong> Go directly to your newspaper by selecting yours from the list below. This will always work, even if the email link has an issue.</p> </div>
+                            <div class="faqTXTanswer"><p><strong>No problem! </strong> Go directly to your newspaper by selecting&nbsp;yours&nbsp;from&nbsp;the&nbsp;list&nbsp;below. This will always work, even if the email&nbsp;link&nbsp;has&nbsp;an&nbsp;issue.</p> </div>
                                     <div class="faqBODYlist faqTXTsub" style="padding-top: 10px;">
                                         <div><a href="https://reader.aa.mlive.com" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
@@ -3048,54 +3724,21 @@ summary.faqTXTextras span {
                                         </a></div>
                                     </div> 
                             <hr class="faqHR">
-                            <div><p class="faqTXTanswer" style="margin: 20px 0;"><strong>If the problem persists,</strong> please contact customer service. </p></div>  
-                            <div class="faqTXTanswer faqBOXcontactus">
+                            <div><p class="faqTXTanswer" style="margin: 20px 0;"><strong>If the problem persists,</strong> please call or email Customer Service and&nbsp;a&nbsp;team&nbsp;member&nbsp;will&nbsp;assist&nbsp;you. </p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus">
                                 <div class="faqHOVERcustserv">
                                     <a href="#Contacts" aria-label="See More"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
                                     </a>          
-                                </div>                           
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=My%20Daily%20email%20link%20isn't%20working.%20Please%20help.&body=My%20Michigan%20Online%20Newspaper%20Daily%20email%20is%20no%20longer%20working.%20Please%20help%20me%20fix%20the%20issue." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
                                 </div>
-                            </div>       
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
-                            The online newspaper edition is missing or there is something wrong.
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>We sincerely apologize for the inconvenience.</strong> Please be assured that our team is aware of the technical issue and is working to resolve it as quickly as possible. We take pride in delivering a seamless experience, though we recognize that unexpected technical issues can occasionally occur. </p></div>  
-                        </div>
-                        <div class="faqANSWERbox faqRESETaccordian" style="margin: 0 !important; padding: 0 !important;">
-                            <div><p class="faqTXTanswer"><strong>For more help,</strong> please call or email Customer Service and a team member will assist you. </p></div>
-                            <div class="faqBOXlogofirst">
-                                <div>
+                                <div style="margin-bottom: 5px;">
                                     <details class="faqSUBaccordian">
-                                        <summary>
-                                            <span style="margin: 0 !important; padding: 0 !important;">
-                                              <a href="#Contacts" aria-label="See More">
-                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#Clicky"></use></svg>
-                                              </a>
-                                                <a href="#Contacts" aria-label="See More">
-                                                  <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to see contacts.</span>
-                                                </a>
-                                            </span>
-                                        </summary>
-                                    </details>
-                                </div>
-                                <div>
-                                    <details class="faqSUBaccordian"  style="margin: 0 !important; padding: 0 !important;">
-                                        <summary style="margin: 0 !important; padding: 0 !important;">
-                                            <span style="margin: 0 !important; padding: 0 !important;">
+                                        <summary class="faqBOXcallus">
+                                            <span>
                                                 <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
-                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department from the list below.</span>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
                                             </span>
-                                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                                         </summary>
                                         <div class="faqBODYlist faqTXTsub faqSUBindent">
                                             <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
@@ -3132,23 +3775,79 @@ summary.faqTXTextras span {
                                             </a></div>
                                         </div>
                                     </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=My%20Daily%20email%20link%20isn't%20working.%20Please%20help.&body=My%20Michigan%20Online%20Newspaper%20Daily%20email%20is%20no%20longer%20working.%20Please%20help%20me%20fix%20the%20issue." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
                                 </div>
-                                <div>
+                            </div>       
+                        </div>
+                    </details>
+                    <details>
+                        <summary class="faqTXTquestion faqQUESTIONmain">
+                            The online newspaper edition is missing or there is something wrong.
+                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
+                        </summary>
+                        <div class="faqANSWERbox">
+                            <div><p class="faqTXTanswer"><strong>We sincerely apologize for the inconvenience.</strong> Please be assured that our team is aware of the technical issue and is working to resolve it as quickly as possible. We take pride in delivering a seamless experience, though we recognize that unexpected technical issues&nbsp;can&nbsp;occasionally&nbsp;occur.</p></div>  
+                            <div><p class="faqTXTanswer"  style="margin: 20px 0;"><strong>For more help,</strong> please call or email Customer Service and&nbsp;a&nbsp;team&nbsp;member&nbsp;will&nbsp;assist&nbsp;you. </p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus">
+                                <div class="faqHOVERcustserv">
+                                    <a href="#Contacts" aria-label="See More"> 
+                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
+                                    </a>          
+                                </div>
+                                <div style="margin-bottom: 5px;">
                                     <details class="faqSUBaccordian">
-                                        <summary class="faqHOVERemail">
-                                            <a href="mailto:digitalservice@nj.com?subject=The%20online%20newspaper%20edition%20is%20missing%20or%20there%20is%20something%20wrong.&body=Please%20help.%20My%20New%20Jersey%20Online%20newspaper%20is%20missing%20something%20or%20there%20is%20something%20wrong.%20" target="_blank" aria-label="Email us at digitalservice@nj.com" style="text-decoration: none;">
-                                                <span>
-                                                    <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#EmailSolid"></use></svg>
-                                                    <span class="faqTXTsub"><strong>By email.</strong> Send us a message <span>by tapping this link.</span></span>
-                                                </span>
-                                            </a>
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
                                         </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
                                     </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@nj.com?subject=The%20online%20newspaper%20edition%20is%20missing%20or%20there%20is%20something%20wrong.&body=Please%20help.%20My%20New%20Jersey%20Online%20newspaper%20is%20missing%20something%20or%20there%20is%20something%20wrong.%20" target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
                                 </div>
-                            </div>
-                          </div> 
-
-
+                            </div>  
+                        </div>
                     </details>
                 </div>
             </div>
@@ -3175,8 +3874,8 @@ summary.faqTXTextras span {
                         </summary>
                         <div class="faqANSWERbox">
                             <div><p class="faqTXTanswer"><strong>Your newspaper, your way.</strong> You can access your newspaper through your browser or the app.</p></div>
-                            <div><p class="faqTXTanswer"><strong>Glossary.</strong> Tap here to see the definitive guide to the buttons and what they can do. Hover over the icon to see it larger.</p></div>
-                                <div class="faqBODYlist faqTXTsub faqPADDINGtop">
+                            <div><p class="faqTXTanswer"><strong>Glossary.</strong> Here's the definitive guide to the buttons and what they can do. Hover over the icon to see&nbsp;it&nbsp;larger.</p></div>
+                                <div class="faqBODYlist faqTXTsub ">
                                     <div class="faqGRIDlistcontainGrid">
                                         <div class="faqGRIDlistcard">
                                             <div class="faqGRIDlistICON">
@@ -3384,7 +4083,7 @@ summary.faqTXTextras span {
                                                     <svg class="faqLOGOdot" aria-hidden="false" role="graphics-symbol"  aria-label="share icon"><use href="#ICONshare"></use></svg>
                                                 </div>
                                                 <div class="faqGRIDlistCONTENT faqTXTsub" style="width: 90%;">
-                                                    <p><strong>Apple users,</strong> go to the Crossword Puzzle, tap the Share button then Print. OR, take a screenshot/snippet, then print.</p>
+                                                    <p><strong>Apple users,</strong> go to the Crossword Puzzle, tap the Share button then Print. OR, take a screenshot/snippet, then&nbsp;print.</p>
                                                 </div>
                                             </div>
 
@@ -3401,7 +4100,7 @@ summary.faqTXTextras span {
                                                 </div>
                                                 <div class="faqGRIDlistCONTENT faqTXTsub" style="max-width: 90%; text-wrap: initial;">
                                                     <p><strong>First,</strong> Select the 'Print' icon in the lower right.
-                                                    <i>You can enlarge your page using the magnifier tool in the bottom tool bar.</i></p>
+                                                    <i>You can enlarge your page using the magnifier tool in the bottom&nbsp;tool&nbsp;bar.</i></p>
                                                 </div>
                                             </div>
                                             <div style="flex: 1;">
@@ -3409,7 +4108,7 @@ summary.faqTXTextras span {
                                                     <svg class="faqLOGOdot" aria-hidden="false" role="graphics-symbol"  aria-label="clip icon"><use href="#ICONSclip"></use></svg>
                                                 </div>
                                                 <div class="faqGRIDlistCONTENT faqTXTsub">
-                                                    <p><strong>Next,</strong> select 'Clip' and then choose and highlight the section of the page you want to clip. Set the print layout to Landscape for best results printing Crosswords.</p>
+                                                    <p><strong>Next,</strong> select 'Clip' and then choose and highlight the section of the page you want to clip. Set the print layout to Landscape for best&nbsp;results&nbsp;printing&nbsp;Crosswords.</p>
                                                 </div>
                                             </div>
                                         </div>
@@ -3455,7 +4154,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>Yes! There is no limitation to the number of shared pages or articles between subscribers.</strong>  You can share a story or an entire page. Current supported media platforms include Facebook, WhatsApp, Pinterest, Reddit, LinkedIn, X or your personal email or copy the page to your desktop.</p></div>
+                            <div><p class="faqTXTanswer"><strong>Yes! There is no limitation to the number of shared pages or articles between subscribers.</strong>  You can share a story or an entire page. Current supported media platforms include Facebook, WhatsApp, Pinterest, Reddit, LinkedIn, X or your personal email or copy the page to&nbsp;your&nbsp;desktop.</p></div>
                                 <div class="faqBODYlist faqTXTsub">
                                     <div class="faqGRIDlistcontainFlex">
                                         <div class="faqGRIDlistcard">
@@ -3464,7 +4163,7 @@ summary.faqTXTextras span {
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
                                             <p><strong>Story View.</strong></p>
-                                            <p>Select your article then select the &lsquo;Share&rsquo; button and choose one of the supported media platforms listed.</p>
+                                            <p>Select your article then select the &lsquo;Share&rsquo; button and choose one of the supported media&nbsp;platforms&nbsp;listed.</p>
                                             </div>
                                         </div>
                                         <div class="faqGRIDlistcard">
@@ -3473,7 +4172,7 @@ summary.faqTXTextras span {
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
                                             <p><strong>Page View.</strong></p>
-                                            <p>Select your page then select the &lsquo;Share&rsquo; button and choose one of the supported media platforms listed.</p>
+                                            <p>Select your page then select the &lsquo;Share&rsquo; button and choose one of the supported media&nbsp;platforms&nbsp;listed.</p>
                                             </div>
                                         </div>
                                     </div>
@@ -3516,7 +4215,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>The online newspaper has an archive of past editions.</strong> To find a story, use the &lsquo;Search&rsquo; feature located in the upper right toolbar of the online newspaper.</p></div>
+                            <div><p class="faqTXTanswer"><strong>The online newspaper has an archive of past editions.</strong> To find a story, use the &lsquo;Search&rsquo; feature located in the upper right toolbar of the&nbsp;online&nbsp;newspaper.</p></div>
                                 <div class="faqBODYlist faqTXTsub">
                                     <div class="faqGRIDlistcontainFlex">
                                         <div class="faqGRIDlistcard">
@@ -3525,7 +4224,7 @@ summary.faqTXTextras span {
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
                                             <p><strong>Tap Search.</strong></p>
-                                            <p>Find the 'Search' at the top of the screen. If you're on a mobile device, you'll see three bars in the upper right. Click to open.</p>
+                                            <p>Find the 'Search' at the top of the screen. If you're on a mobile device, you'll see three bars in the upper right. Click&nbsp;or&nbsp;tapto&nbsp;open.</p>
                                             </div>
                                         </div>
                                         <div class="faqGRIDlistcard">
@@ -3534,7 +4233,7 @@ summary.faqTXTextras span {
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
                                             <p><strong>The Search tool will open a dialog box.</strong></p>
-                                            <p>Enter your search term. You can choose 'Most Recent' or 'Most Relevant'. Then, select the time period for the search: All time, Past day, Past week, Past month, or Past year.</p>
+                                            <p>Enter your search term. You can choose 'Most Recent' or 'Most Relevant'. Then, select the time period for the search: All time, Past day, Past week, Past month, or&nbsp;Past&nbsp;year.</p>
                                             </div>
                                         </div>
                                         <div class="faqGRIDlistcard">
@@ -3542,7 +4241,7 @@ summary.faqTXTextras span {
                                                 <svg class="faqLOGOdot" style="opacity:50%" aria-hidden="false" role="graphics-symbol"  aria-label="search icon"><use href="#ICONsearch"></use></svg>
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
-                                            <p><i>Articles with your search term will show along with their publication date and time. Click on any story to view it.</i></p>
+                                            <p><i>Articles with your search term will show along with their publication date and time. Click or tap on any story to&nbsp;view&nbsp;it.</i></p>
                                             </div>
                                         </div>
                                     </div>
@@ -3594,7 +4293,7 @@ summary.faqTXTextras span {
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
                                             <p><strong>Saving Pages. </strong></p>
-                                            <p>In Page View, click on the &lsquo;Save&rsquo; button to save a page for reference later. The button will be shaded black once the Save is complete. You can access Saved pages or articles in the Saved tab in the upper right toolbar.</p>
+                                            <p>In Page View, click on the &lsquo;Save&rsquo; button to save a page for reference later. The button will be shaded black once the Save is complete. You can access Saved pages or articles in the Saved tab in the upper&nbsp;right&nbsp;toolbar.</p>
                                             </div>
                                         </div>
                                         <div class="faqGRIDlistcard">
@@ -3603,17 +4302,17 @@ summary.faqTXTextras span {
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
                                             <p><strong>Saving Stories. </strong></p>
-                                            <p>With the story open, click on the &lsquo;Save&rsquo; button to save the article for later. The button will be shaded black once the Save is complete. You can access Saved pages or articles in the Saved tab in the upper right toolbar.</p>
+                                            <p>With the story open, click on the &lsquo;Save&rsquo; button to save the article for later. The button will be shaded black once the Save is complete. You can access Saved pages or articles in the Saved tab in the upper&nbsp;right&nbsp;toolbar.</p>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="faqGRIDlistcontainFlex">
-                                        <div class="faqGRIDlistcard" >
+                                        <div class="faqGRIDlistcard">
                                             <div class="faqGRIDlistICON">
                                                 <svg class="faqLOGOdot" style="fill:#939597;" aria-hidden="false" role="graphics-symbol" aria-label="save icon"><use href="#ICONSsave"></use></svg>
                                             </div>
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
-                                            <p><strong>To remove pages or articles,</strong> click on the &lsquo;Save&rsquo; button again to remove it from your Saved Content.</p>
+                                            <p><strong>To remove pages or articles,</strong> click on the &lsquo;Save&rsquo; button again to remove it from your Saved&nbsp;Content.</p>
                                             </div>
                                         </div>
                                     </div>
@@ -3656,17 +4355,17 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"> <strong>The online newspaper features exclusive content that is not available in the printed edition.</strong> Additional content is available in the &lsquo;Supplements&rsquo; and &lsquo;Specials&rsquo; tabs located on the homepage of the online newspaper.</p></div>
+                            <div><p class="faqTXTanswer"> <strong>The online newspaper features exclusive content that is not available in the printed edition.</strong> Additional content is available in the &lsquo;Supplements&rsquo; and &lsquo;Specials&rsquo; tabs located on the homepage of the&nbsp;online&nbsp;newspaper.</p></div>
                                 <div class="faqBODYlist faqTXTsub">
                                     <div class="faqGRIDlistcontainFlex">
                                         <div class="faqGRIDlistcard">
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
-                                            <p><strong>Supplements</strong> include The New York Times Book Review and the Weekly TV Best Bets are updated each Sunday and archived for reference. A User Guide is also provided as a resource.</p>
+                                            <p><strong>Supplements</strong> include The New York Times Book Review and the Weekly TV Best Bets are updated each Sunday and archived for reference. A User Guide is also provided as&nbsp;a&nbsp;resource.</p>
                                             </div>
                                         </div>
                                         <div class="faqGRIDlistcard">
                                             <div class="faqGRIDlistCONTENT faqTXTsub">
-                                            <p><strong>Specials</strong> feature <span class="faqNOBR">online-exclusive</span> sections on Food, Travel, Home & Garden, and Sports. These sections are archived for reader enjoyment. Watch for exciting seasonal offerings!</p>
+                                            <p><strong>Specials</strong> feature <span class="faqNOBR">online-exclusive</span> sections on Food, Travel, Home & Garden, and Sports. These sections are archived for reader enjoyment. Watch for exciting seasonal&nbsp;offerings!</p>
                                             </div>
                                         </div>
                                     </div>
@@ -3709,20 +4408,63 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer" style="max-width: 800px;"><strong>We occasionally update formats or coverage. </strong>&nbsp; We occasionally update formats or coverage. We&rsquo;re happy to explain what changed.</p> </div> 
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
+                            <div><p class="faqTXTanswer" style="max-width: 800px; margin-bottom: 20px;"><strong>We occasionally update formats or coverage. </strong>&nbsp; We occasionally update formats or coverage. We&rsquo;re happy to&nbsp;explain what&nbsp;changed.</p> </div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus">
                                 <div class="faqHOVERcustserv">
                                     <a href="#Contacts" aria-label="See More"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
                                     </a>          
-                                </div>                       
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=Did%20something%20change%20with%20my%20newspaper%20format%3F&body=Please%20explain%20what%20changed%20in%20my%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
                                 </div>
-                            </div>    
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=Did%20something%20change%20with%20my%20newspaper%20format%3F&body=Please%20explain%20what%20changed%20in%20my%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>  
                         </div>
                     </details>
                     <details>
@@ -3731,20 +4473,63 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer" style="max-width: 800px;"><strong>Some content moves or changes over time. </strong>&nbsp; Ask a customer service team member where to find what you're looking for.</p></div>  
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
+                            <div><p class="faqTXTanswer" style="max-width: 800px; margin-bottom: 20px;"><strong>Some content moves or changes over time. </strong>&nbsp; Ask a customer service team member where to find what&nbsp;you're&nbsp;looking&nbsp;for.</p></div>  
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus">
                                 <div class="faqHOVERcustserv">
                                     <a href="#Contacts" aria-label="See More"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
                                     </a>          
-                                </div>                           
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=Help%20me%20find%20a%20section.&body=I'm%20having%20trouble%20finding%20a%20section%20in%20my%20Michigan%20Online%20Newspaper.%20Please%20help." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
                                 </div>
-                            </div>    
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=Help%20me%20find%20a%20section.&body=I'm%20having%20trouble%20finding%20a%20section%20in%20my%20Michigan%20Online%20Newspaper.%20Please%20help." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>   
                         </div>
                     </details>
                 </div>
@@ -3771,7 +4556,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>Tap from the list below</strong> to go to your Account page.</p></div>
+                            <div><p class="faqTXTanswer"><strong>Tap from the list below</strong> to go to your&nbsp;Account&nbsp;page.</p></div>
                                     <div class="faqBODYlist faqTXTsub">
                                         <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
                                             <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
@@ -3827,7 +4612,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>Through the browser,</strong> please ensure you sign in at the top-right corner of the webpage with your subscription email address and password.</p></div>
+                            <div><p class="faqTXTanswer"><strong>Through the browser,</strong> please ensure you sign in at the top-right corner of the webpage with your subscription&nbsp;email&nbsp;address&nbsp;and&nbsp;password.</p></div>
                             <div><p class="faqTXTanswer"><strong>Through the App,</strong> click on the menu on the top-right corner to sign in under “Account”.</p></div>
                                <hr class="faqHR">
                             <div class="faqEXTRAcontainer">
@@ -3867,22 +4652,15 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>Reset your password </strong> by clicking on the “reset password” link on the sign in screen.</p></div>
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
-                                <div class="faqHOVERcustserv">
+                            <div><p class="faqTXTanswer"><strong>Reset your password </strong> by clicking on the “reset password” link on the&nbsp;sign&nbsp;in&nbsp;screen.</p></div>
+                            <div class="faqTXTanswer faqBOXcontactus"  style="margin: 20px 0 8px 0;">
+                                <div>
                                     <a href="https://auth0.mlive.com/u/login?state=hKFo2SBsbTRlemd4YzlfSi1HZ3pNeG10T0QzZkxEX1pCamt2MaFur3VuaXZlcnNhbC1sb2dpbqN0aWTZIDJ0dEk5dEFOYlY4N0N5WjcweU1lTUszQ0FVQndydEFoo2NpZNkgRWV4UDFTNW84ZHBxcExTUlNtb0VsYWNKTjJqdVIzSXE" aria-label="See More" target="_blank"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Sign in.</strong> Tap here to go to the sign in screen.</span></a>          
-                                </div> 
-                                <div class="faqHOVERcustserv">
-                                    <a href="#Contacts" aria-label="See More"> 
-                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span></a>          
+                                        <span class="faqTXTsub"><strong>Sign in.</strong> Tap here to go to the sign&nbsp;in&nbsp;screen.</span></a>          
                                 </div>                         
                             </div>    
-                            <hr class="faqHR">
-                            <div class="faqEXTRAcontainer">
+                            <div class="faqEXTRAcontainer"style="margin: 0; padding: 0;">
                                 <div class="faqEXTRApdfbtn">
                                     <div>
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Instructions icon"><use href="#ICONinstrux"></use></svg>
@@ -3910,167 +4688,23 @@ summary.faqTXTextras span {
                                         </iframe>
                                     </div>
                                 </details>   
-                            </div>   
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
-                            How do I change my email?
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>Please call or email Customer Service</strong> and a team member will assist you.</p></div>
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
+                            </div>  
+                            <hr class="faqHR" style="width: 50%;"> 
+                            <div><p class="faqTXTsub" style="margin: 10px 0;"><strong>Need more help?</strong> Please call or email Customer Service and&nbsp;a&nbsp;team&nbsp;member&nbsp;will&nbsp;assist&nbsp;you. </p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus">
                                 <div class="faqHOVERcustserv">
                                     <a href="#Contacts" aria-label="See More"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
                                     </a>          
-                                </div>                         
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=How%20do%20I%20change%20my%20email%3F&body=Help%20me%20change%20the%20email%20I%20use%20to%20access%20my%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
                                 </div>
-                            </div>    
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
-                            Have a new address, phone number, or email?
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>No problem! </strong>&nbsp; Please contact one of our experienced Customer Service team members who will be happy to assist.</p></div>
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
-                                <div class="faqHOVERcustserv">
-                                    <a href="#Contacts" aria-label="See More"> 
-                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
-                                    </a>          
-                                </div>                     
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=How%20do%20I%20update%20my%20information%3F&body=I%20have%20a%20new%20address%2C%20phone%20number%2C%20or%20email.%20Please%20help%20me%20update%20my%20Michigan%20Online%20Newspaper%20account%20information." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
-                                </div>
-                            </div>    
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
-                            How can I convert from print to digital?
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>Please call or email Customer Service</strong>&nbsp; and one of our experienced team members will be happy to assist!</p></div>
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
-                                <div class="faqHOVERcustserv">
-                                    <a href="#Contacts" aria-label="See More"> 
-                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
-                                    </a>          
-                                </div>                         
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=How%20can%20I%20convert%20from%20print%20to%20digital%3F&body=Please%20help%20me%20convert%20from%20print%20to%20the%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
-                                </div>
-                            </div>    
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
-                            It looks like my rate went up?
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>Rate adjustments do occur annually.</strong>&nbsp; Your subscription dollars fund quality local journalism and offset increased operating costs. As a reminder, your paid subscription includes 24/7 unlimited digital access.</p></div>   
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
-                            Don&rsquo;t recognize a charge?
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>We can explain or correct any billing issue,</strong>&nbsp; just ask one of our experienced Customer Service team members!</p></div>
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
-                                <div class="faqHOVERcustserv">
-                                    <a href="#Contacts" aria-label="See More"> 
-                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
-                                    </a>          
-                                </div>                          
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=I%20don't%20recognize%20a%20charge.&body=Please%20explain%20or%20correct%20a%20billing%20issue%20with%20my%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
-                                </div>
-                            </div>    
-                        </div>
-                    </details>
-                    <details>
-                        <summary class="faqTXTquestion faqQUESTIONmain">
-                            How can I sign up for Easy Pay?
-                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                        </summary>
-                        <div class="faqANSWERbox faqRESETaccordian">
-                            <div class="faqTXTanswer"><strong>You can sign up for Easy Pay</strong>&nbsp; at any time online or by phone! </div>
-                            <div class="faqBOXlogofirst">
-                                <div>
+                                <div style="margin-bottom: 5px;">
                                     <details class="faqSUBaccordian">
-                                        <summary>
-                                            <span style="margin: 0 !important; padding: 0 !important;">
-                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#Clicky"></use></svg>
-                                                <span class="faqTXTsub"><strong>Online.</strong> Visit your myAccount page. Tap here to find yours.</span>
-                                            </span>
-                                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
-                                        </summary>
-                                        <div class="faqBODYlist faqSUBindent faqTXTsub">
-                                            <div><a href="https://myaccount.mlive.com/aa/home" target="_blank" aria-label="myAccount.mlive.com/aa">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
-                                                <span><strong>The Ann Arbor News.</strong> myaccount.mlive.com/aa</span>
-                                            </a></div>
-                                            <div><a href="https://myaccount.mlive.com/bc/home" target="_blank" aria-label="myAccount.mlive.com/bc">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
-                                                <span><strong>The Bay City Times.</strong> myaccount.mlive.com/bc</span>
-                                            </a></div>
-                                            <div><a href="https://myaccount.mlive.com/fj/home" target="_blank" aria-label="myAccount.mlive.com/fj">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
-                                                <span><strong>The Flint Journal.</strong> myaccount.mlive.com/fj</span>
-                                            </a></div>
-                                            <div><a href="https://myaccount.mlive.com/gr/home" target="_blank" aria-label="myAccount.mlive.com/gr">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
-                                                <span><strong>The Grand Rapids Press.</strong> myaccount.mlive.com/gr</span>
-                                            </a></div>
-                                            <div><a href="https://myaccount.mlive.com/jp/home" target="_blank" aria-label="myAccount.mlive.com/jp">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
-                                                <span><strong>Jackson Citizen Patriot.</strong> myaccount.mlive.com/jp</span>
-                                            </a></div>
-                                            <div><a href="https://myaccount.mlive.com/kg/home" target="_blank" aria-label="myAccount.mlive.com/kg">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
-                                                <span><strong>Kalamazoo Gazette.</strong> myaccount.mlive.com/kg</span>
-                                            </a></div>
-                                            <div><a href="https://myaccount.mlive.com/mc/home" target="_blank" aria-label="myAccount.mlive.com/mc">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
-                                                <span><strong>Muskegon Chronicle.</strong> myaccount.mlive.com/mc</span>
-                                            </a></div>
-                                            <div><a href="https://myaccount.mlive.com/sn/home" target="_blank" aria-label="myAccount.mlive.com/sn">
-                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
-                                                <span><strong>The Saginaw News.</strong> myaccount.mlive.com/sn</span>
-                                            </a></div>
-                                        </div>
-                                    </details>
-                                </div>
-                                <div>
-                                    <details class="faqSUBaccordian"  style="margin: 0 !important; padding: 0 !important;">
-                                        <summary style="margin: 0 !important; padding: 0 !important;">
-                                            <span style="margin: 0 !important; padding: 0 !important;">
+                                        <summary class="faqBOXcallus">
+                                            <span>
                                                 <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
-                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department from the list below.</span>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
                                             </span>
-                                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                                         </summary>
                                         <div class="faqBODYlist faqTXTsub faqSUBindent">
                                             <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
@@ -4107,43 +4741,412 @@ summary.faqTXTextras span {
                                             </a></div>
                                         </div>
                                     </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=Please%20restart%20my%20Daily%20email&body=I'd%20like%20to%20start%20receiving%20my%20Michigan%20Online%20Newspaper%20Daily%20email%20to%20my%20inbox%20again." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
                                 </div>
-                                <div>
-                                    <details class="faqSUBaccordian">
-                                        <summary class="faqHOVERemail">
-                                            <a href="mailto:digitalservice@mlive.com?subject=Help%20me%20sign%20up%20for%20Easy%20Pay!&body=I'd%20like%20to%20sign%20up%20for%20Easy%20Pay%2C%20save%20money%20and%20save%20the%20hassle%20of%20paying%20my%20monthly%20bill.%0AMy%20name%20is%3A%0AMy%20account%20number%20is%3A%0APlease%20contact%20me%20at%3A" target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;">
-                                                <span>
-                                                    <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#EmailSolid"></use></svg>
-                                                    <span class="faqTXTsub"><strong>By email.</strong> Send us a message <span>by tapping this link.</span></span>
-                                                </span>
-                                            </a>
-                                        </summary>
-                                    </details>
-                                </div>
-                            </div>
+                            </div>  
                         </div>
                     </details>
                     <details>
                         <summary class="faqTXTquestion faqQUESTIONmain">
-                            Subscription Stop: Thinking about canceling?
+                            How do I change my email?
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <div><p class="faqTXTanswer"><strong>We'd love to keep you as a customer!</strong>&nbsp; Let us help you review options before making changes. Please contact one of our experienced Customer Service team members who will be happy to assist!</p></div>
-                            <hr class="faqHR">
-                            <div class="faqTXTanswer faqBOXcontactus">
+                            <div><p class="faqTXTanswer"><strong>Please call or email Customer Service</strong> and&nbsp;a&nbsp;team&nbsp;member&nbsp;will&nbsp;assist&nbsp;you.</p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus" style="margin-top: 20px;">
                                 <div class="faqHOVERcustserv">
                                     <a href="#Contacts" aria-label="See More"> 
                                         <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
-                                        <span><strong>Customer Service.</strong> Tap here to see contacts.</span>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
                                     </a>          
-                                </div>                           
-                                <div class="faqHOVERemail">
-                                    <a href="mailto:digitalservice@mlive.com?subject=I'm%20thinking%20about%20canceling%3F&body=I'm%20thinking%20about%20stopping%20my%20subscription.%20Please%20reach%20out%20to%20me%20for%20assistance." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
-                                        <span><strong>By email.</strong> Tap here to send us a message.</span></a>
+                                </div>
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=How%20do%20I%20change%20my%20email%3F&body=Help%20me%20change%20the%20email%20I%20use%20to%20access%20my%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
                                 </div>
                             </div>    
                         </div>
+                    </details>
+                    <details>
+                        <summary class="faqTXTquestion faqQUESTIONmain">
+                            Have a new address, phone number, or email?
+                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
+                        </summary>
+                        <div class="faqANSWERbox">
+                            <div><p class="faqTXTanswer"><strong>No problem! </strong>&nbsp; Please contact one of our experienced Customer Service team members who will&nbsp;be&nbsp;happy&nbsp;to&nbsp;assist.</p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus" style="margin-top: 20px;">
+                                <div class="faqHOVERcustserv">
+                                    <a href="#Contacts" aria-label="See More"> 
+                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
+                                    </a>          
+                                </div>
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=How%20do%20I%20update%20my%20information%3F&body=I%20have%20a%20new%20address%2C%20phone%20number%2C%20or%20email.%20Please%20help%20me%20update%20my%20Michigan%20Online%20Newspaper%20account%20information." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>    
+                        </div>  
+                    </details>
+                    <details>
+                        <summary class="faqTXTquestion faqQUESTIONmain">
+                            How can I convert from print to digital?
+                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
+                        </summary>
+                        <div class="faqANSWERbox">
+                            <div><p class="faqTXTanswer"><strong>Please call or email Customer Service</strong>>&nbsp; and one of our experienced team members will be happy to assist!</p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus" style="margin-top: 20px;">
+                                <div class="faqHOVERcustserv">
+                                    <a href="#Contacts" aria-label="See More"> 
+                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
+                                    </a>          
+                                </div>
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=How%20can%20I%20convert%20from%20print%20to%20digital%3F&body=Please%20help%20me%20convert%20from%20print%20to%20the%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>    
+                        </div> 
+                    </details>
+                    <details>
+                        <summary class="faqTXTquestion faqQUESTIONmain">
+                            It looks like my rate went up?
+                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
+                        </summary>
+                        <div class="faqANSWERbox">
+                            <div><p class="faqTXTanswer"><strong>Rate adjustments do occur annually.</strong>&nbsp; Your subscription dollars fund quality local journalism and offset increased operating costs. As a reminder, your paid subscription includes&nbsp;24/7&nbsp;unlimited&nbsp;digital&nbsp;access.</p></div>   
+                        </div>
+                    </details>
+                    <details>
+                        <summary class="faqTXTquestion faqQUESTIONmain">
+                            Don&rsquo;t recognize a charge?
+                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
+                        </summary>
+                        <div class="faqANSWERbox">
+                            <div><p class="faqTXTanswer"><strong>We can explain or correct any billing issue,</strong>&nbsp; just ask one of our experienced Customer&nbsp;Service&nbsp;team&nbsp;members!</p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus" style="margin-top: 20px;">
+                                <div class="faqHOVERcustserv">
+                                    <a href="#Contacts" aria-label="See More"> 
+                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
+                                    </a>          
+                                </div>
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=I%20don't%20recognize%20a%20charge.&body=Please%20explain%20or%20correct%20a%20billing%20issue%20with%20my%20Michigan%20Online%20Newspaper." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>    
+                        </div>  
+                    </details>
+                    <details>
+                        <summary class="faqTXTquestion faqQUESTIONmain">
+                            How can I sign up for Easy Pay?
+                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
+                        </summary>
+                        <div class="faqANSWERbox">
+                            <div><p class="faqTXTanswer"><strong>You can sign up for Easy Pay</strong>&nbsp; at any time online or&nbsp;by&nbsp;phone! </p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus" style="margin-top: 20px;">
+                                <div class="faqHOVERcustserv">
+                                    <a href="#Contacts" aria-label="See More"> 
+                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
+                                    </a>          
+                                </div>
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=Help%20me%20sign%20up%20for%20Easy%20Pay!&body=I'd%20like%20to%20sign%20up%20for%20Easy%20Pay%2C%20save%20money%20and%20save%20the%20hassle%20of%20paying%20my%20monthly%20bill.%0AMy%20name%20is%3A%0AMy%20account%20number%20is%3A%0APlease%20contact%20me%20at%3A" target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>    
+                        </div>  
+                    </details>
+                    <details>
+                        <summary class="faqTXTquestion faqQUESTIONmain">
+                            Subscription Stop: Thinking&nbsp;about&nbsp;canceling?
+                            <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
+                        </summary>
+                        <div class="faqANSWERbox">
+                            <div><p class="faqTXTanswer"><strong>We'd love to keep you as a customer!</strong>&nbsp; Let us help you review options before making any changes. Please contact one of our experienced Customer Service team members who will be happy&nbsp;to&nbsp;assist!</p></div>
+                            <div class="faqTXTanswer faqRESETcontacts faqBOXcontactus" style="margin-top: 20px;">
+                                <div class="faqHOVERcustserv">
+                                    <a href="#Contacts" aria-label="See More"> 
+                                        <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Tap button"><use href="#Clicky"></use></svg>
+                                        <span class="faqTXTsub"><strong>Customer Service.</strong> Tap here to&nbsp;see&nbsp;contacts.</span>
+                                    </a>          
+                                </div>
+                                <div style="margin-bottom: 5px;">
+                                    <details class="faqSUBaccordian">
+                                        <summary class="faqBOXcallus">
+                                            <span>
+                                                <svg class="faqLOGOdot faqInitial" width="30px" height="30px" aria-hidden="true"><use href="#CallSolid"></use></svg>
+                                                <span class="faqTXTsub"><strong>By phone.</strong> Call your customer service department&nbsp;from&nbsp;the&nbsp;list&nbsp;below.<svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg></span>
+                                            </span>
+                                        </summary>
+                                        <div class="faqBODYlist faqTXTsub faqSUBindent">
+                                            <div><a href="tel:7349264555" target="_blank" aria-label="Call (734) 926-4555">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Ann Arbor News logo"><use href="#AnnArborNewsSolid"></use></svg>
+                                                <span><strong>The Ann Arbor News.</strong> (734) 926-4555</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711201" target="_blank" aria-label="Call (989) 671-1201">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Bay City Times logo"><use href="#BayCityTimesSolid"></use></svg>
+                                                <span><strong>The Bay City Times.</strong> (989) 671-1201</span>
+                                            </a></div>
+                                            <div><a href="tel:8107666280" target="_blank" aria-label="Call (810) 766-6280">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Flint Journal logo"><use href="#FlintJournalSolid"></use></svg>
+                                                <span><strong>The Flint Journal.</strong> (810) 766-6280</span>
+                                            </a></div>
+                                            <div><a href="tel:6162225411" target="_blank" aria-label="Call (616) 222-5411">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Grand Rapids Press logo"><use href="#GrandRapidsPressSolid"></use></svg>
+                                                <span><strong>The Grand Rapids Press.</strong> (616) 222-5411</span>
+                                            </a></div>
+                                            <div><a href="tel:5177684830" target="_blank" aria-label="Call (517) 768-4830">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Jackson Citizen Patriot logo"><use href="#JacksonCitizenPatriotSolid"></use></svg>
+                                                <span><strong>Jackson Citizen Patriot.</strong> (517) 768-4830</span>
+                                            </a></div>
+                                            <div><a href="tel:2693887789" target="_blank" aria-label="Call (269) 388-7789">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"></use></svg>
+                                                <span><strong>Kalamazoo Gazette.</strong> (269) 388-7789</span>
+                                            </a></div>
+                                            <div><a href="tel:2317289554" target="_blank" aria-label="Call (231) 728-9554">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"></use></svg>
+                                                <span><strong>Muskegon Chronicle.</strong> (231) 728-9554</span>
+                                            </a></div>
+                                            <div><a href="tel:9896711202" target="_blank" aria-label="Call (989) 671-1202">
+                                                <svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"></use></svg>
+                                                <span><strong>The Saginaw News.</strong> (989) 671-1202</span>
+                                            </a></div>
+                                        </div>
+                                    </details>
+                                </div>                         
+                                <div class="faqHOVERemail" style="margin-top: -15px;">
+                                    <a href="mailto:digitalservice@mlive.com?subject=I'm%20thinking%20about%20canceling%3F&body=I'm%20thinking%20about%20stopping%20my%20subscription.%20Please%20reach%20out%20to%20me%20for%20assistance." target="_blank" aria-label="Email us at digitalservice@mlive.com" style="text-decoration: none;"><svg class="faqLOGOdot" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Email button"><use href="#EmailSolid"></use></svg>
+                                        <span class="faqTXTsub"><strong>By email.</strong> Tap here to&nbsp;send&nbsp;us&nbsp;a&nbsp;message.</span></a>
+                                </div>
+                            </div>    
+                        </div>   
                     </details>
                 </div>
             </div>
@@ -4403,7 +5406,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <p class="faqTXTanswer"><strong>Our goal is to respond to our customers within 24-48 hours.</strong> However, some requests may require additional review. We’ll follow up as soon as possible.</p>
+                            <p class="faqTXTanswer"><strong>Our goal is to respond to our customers within 24-48 hours.</strong> However, some requests may require additional review. We&rsquo;ll follow up as&nbsp;soon&nbsp;as&nbsp;possible.</p>
                         </div>
                     </details>
                     <details>
@@ -4412,7 +5415,7 @@ summary.faqTXTextras span {
                             <svg class="faqTOGGLEicon" aria-hidden="false" tabindex="0" role="graphics-symbol" aria-label="Toggle"><use href="#faqCaret"></use></svg>
                         </summary>
                         <div class="faqANSWERbox">
-                            <p class="faqTXTanswer"><strong>Have a tip to share? </strong> Our newsrooms are always eager to hear from you.</p>
+                            <p class="faqTXTanswer"><strong>Have a tip to share? </strong> Our newsrooms are always eager to hear&nbsp;from&nbsp;you.</p>
                             <hr class="faqHR">
                             <div class="faqTXTanswer faqBOXcontactus">
                                 <div class="faqHOVERcustserv">
