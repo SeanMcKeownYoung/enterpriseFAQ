@@ -44,3 +44,177 @@ Click the &lsquo;Create Account&rsquo; button.
 */
 
 .b-text-resize  { font-size: 12px !important; line-height:40px !important;}
+
+
+
+
+/* Hide mobile nav on desktop */
+@media (min-width: 768px) {
+  .faqMOBnav {
+    display: none;
+  }
+}
+
+/* All mobile slide-out nav styles grouped together */
+@media (max-width: 767px) {
+  .faqMOBnav {
+    display: block;
+  }
+
+  /* Hidden checkbox toggler */
+  .toggleFAQnavcheckbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Hamburger button & scroll-driven entrance */
+  .faqMOBnav .hamburgerFAQlabel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    top: 90px;
+    right: 20px;
+    width: 30px;
+    height: 21px;
+    z-index: 1001;
+    cursor: pointer;
+    transform-origin: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    animation: lineSlideIn linear both;
+    animation-timeline: scroll(root);
+    animation-range: cover -10%;
+  }
+
+  .faqMOBnav .hamburgerFAQline {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #a6a49f;
+    border-radius: 2px;
+    transform-origin: center;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    animation: mobTopColor linear both;
+    animation-timeline: scroll(root);
+    animation-range: cover -10%;
+  }
+
+  /* Lock close (X) icon in place when open */
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+  }
+
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+    background-color: #00b7ff !important;
+  }
+
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(2) {
+    opacity: 0;
+    background-color: #00b7ff !important;
+  }
+
+  .toggleFAQnavcheckbox:checked + .hamburgerFAQlabel .hamburgerFAQline:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+    background-color: #00b7ff !important;
+  }
+
+  /* Slide-out drawer */
+  .faqMOBnav .faqBODYnav {
+    display: flex;
+    flex-direction: column;
+    align-content: flex-start;
+    justify-content: flex-start;
+    position: fixed;
+    top: 0;
+    right: -100%;
+    width: 186px;
+    height: auto;
+    padding: 130px 24px 40px 24px;
+    margin-bottom: 0;
+    background-image: linear-gradient(
+      165deg,
+      rgba(92, 92, 92, 0.8),
+      rgba(38, 38, 38, 0.8),
+      rgba(38, 38, 38, 0.8)
+    );
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-bottom-left-radius: 20px;
+    box-shadow: -4px 6px 16px rgba(0, 0, 0, 0.35);
+    overflow-x: hidden;
+    overflow-y: auto;
+    white-space: normal;
+    color: #fcfaf8;
+    z-index: 100;
+    transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  .faqMOBnav .faqBODYnav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .toggleFAQnavcheckbox:checked ~ .faqBODYnav {
+    right: 0;
+  }
+
+  /* Nav items & links */
+  .faqMOBnav .faqBODYnavitem {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-right: 0;
+    padding: 5px 0;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .faqMOBnav .faqBODYnav a,
+  .faqMOBnav .hoverHow,
+  .faqMOBnav .hoverHow a {
+    border: 0;
+    outline: 0;
+    color: #fcfaf8;
+    transition: color 0.3s ease, text-shadow 0.5s ease-in-out;
+  }
+
+  /* Hovering "How do I" directly */
+  .faqMOBnav .hoverHow:is(:hover, :active, :focus-within),
+  .faqMOBnav .hoverHow:is(:hover, :active, :focus-within) a {
+    color: #fcfaf8;
+    text-shadow: 0 0 30px #383838;
+  }
+
+  /* Color definitions for each nav item */
+  .faqMOBnav .hoverBlue   { --glow-color: #00b7ff; }
+  .faqMOBnav .hoverGold   { --glow-color: #f7be00; }
+  .faqMOBnav .hoverRed    { --glow-color: #ff5e5e; }
+  .faqMOBnav .hoverGreen  { --glow-color: #84cc16; }
+  .faqMOBnav .hoverViolet { --glow-color: #bc69ff; }
+  .faqMOBnav .hoverOrange { --glow-color: #ff8819; }
+
+  /* Shared hover/focus rule for all items + syncing "How do I" (excluding Home) */
+  .faqMOBnav .faqBODYnavitem[class*="hover"]:not(.hoverHow):is(:hover, :active, :focus-within) a,
+  .faqMOBnav .faqBODYnav:has(.faqBODYnavitem[class*="hover"]:not(.hoverHow, .hoverBlue):is(:hover, :active, :focus-within)) .hoverHow a {
+    color: var(--glow-color) !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 30px var(--glow-color) !important;
+  }
+}
+
+/* Keyframes stay at root level */
+@keyframes mobTopColor {
+  22% {
+    background-color: #262626;
+  }
+  25% {
+    background-color: #a6a49f;
+  }
+}
+.faqMOBnav .faqBODYnav:has(.hoverGold:is(:hover, :active, :focus-within))   { --glow-color: #f7be00; }
+.faqMOBnav .faqBODYnav:has(.hoverRed:is(:hover, :active, :focus-within))    { --glow-color: #ff5e5e; }
+.faqMOBnav .faqBODYnav:has(.hoverGreen:is(:hover, :active, :focus-within))  { --glow-color: #84cc16; }
+.faqMOBnav .faqBODYnav:has(.hoverViolet:is(:hover, :active, :focus-within)) { --glow-color: #bc69ff; }
+.faqMOBnav .faqBODYnav:has(.hoverOrange:is(:hover, :active, :focus-within)) { --glow-color: #ff8819; }

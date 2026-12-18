@@ -2327,21 +2327,15 @@ summary.faqTXTextras span {
     --faqCaretSize: 12px;   
   }
 }
-/* ==================== Logo + text + caret rows (faqEXTRAcontainer & faqRESETcontacts) ====================
-   One shared row system so every logo, text block and caret lines up:
-   - every logo is the same size and sits the same distance (--faqGap) from its text
-   - text starts at the same x in every row and may use 100% of the container's width
-   - logo, first line of text and caret share one vertical midpoint; extra lines wrap below
-   - the caret sits exactly --faqCaretGap (10px) after the text
-   Tweak the variables below; everything else is derived from them. */
+/* ==================== Logo + text + caret rows (faqEXTRAcontainer & faqRESETcontacts) ==================== */
 .faqALL .faqEXTRAcontainer,
 .faqALL .faqRESETcontacts {
-  --faqIcon: 18px;        /* logo size, matches .faqLOGOdot */
-  --faqFS: 12px;          /* text size, matches .faqTXTsub / .faqTXTextras */
-  --faqLH: 1.3;           /* one line-height for every row */
-  --faqGap: 6px;          /* logo -> text */
-  --faqCaret: 10px;       /* caret size, matches .faqTOGGLEicon */
-  --faqCaretGap: 10px;    /* text -> caret */
+  --faqIcon: 18px;      
+  --faqFS: 12px;          
+  --faqLH: 1.3;         
+  --faqGap: 6px;        
+  --faqCaret: 10px;      
+  --faqCaretGap: 10px;    
   --faqLine: calc(var(--faqFS) * var(--faqLH));
   --faqRow: max(var(--faqIcon), var(--faqLine));
   --faqIconNudge: calc((var(--faqRow) - var(--faqIcon)) / 2);
@@ -2381,8 +2375,6 @@ summary.faqTXTextras span {
     --faqFS: 20px;
   }
 }
-
-/* The row: logo + text (+ extras) */
 .faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div,
 .faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary,
 .faqALL .faqRESETcontacts .faqHOVERcustserv > a,
@@ -2408,8 +2400,6 @@ summary.faqTXTextras span {
   position: relative;
   width: 100% !important;
 }
-
-/* The logo: fixed size, centred on the first line of text */
 .faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div > .faqLOGOdot,
 .faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary > .faqLOGOdot,
 .faqALL .faqRESETcontacts .faqHOVERcustserv > a > .faqLOGOdot,
@@ -2425,7 +2415,6 @@ summary.faqTXTextras span {
   padding: 0;
 }
 
-/* The text: left aligned, fills the rest of the row, first line centred on the logo */
 .faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div > p,
 .faqALL .faqEXTRAcontainer .faqEXTRApdfbtn > div > .faqEXTRApdflinks,
 .faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary > span,
@@ -2443,14 +2432,12 @@ summary.faqTXTextras span {
   line-height: var(--faqLH);
   text-align: left;
   text-indent: 0;
-  text-wrap: wrap;      /* fill each line before breaking, so the top line runs close to the caret */
+  text-wrap: wrap;     
 }
 .faqALL .faqEXTRAcontainer .faqEXTRAvidbtn > summary > .vidFAQfullbtn {
   flex: 0 0 auto;
   margin-left: auto;
 }
-
-/* Phone summary: text + caret, caret 10px after the text on the first line */
 .faqALL .faqRESETcontacts summary.faqBOXcallus {
   display: flex;
   flex-direction: row;
@@ -2483,17 +2470,12 @@ summary.faqTXTextras span {
 .faqALL .faqRESETcontacts details[open] > summary.faqBOXcallus > .faqTOGGLEicon {
   transform: rotate(90deg) scale(1, 1.2);
 }
-
-/* Email row: logo starts at the same x as the other rows (9px padding + 1px border = the -10px margin),
-   and the row can use the full container width */
 .faqALL .faqRESETcontacts .faqHOVERemail {
   box-sizing: border-box;
   width: calc(100% + 10px);
   max-width: none;
   padding-left: 9px;
 }
-
-/* Video "X" overlay: always centred on the logo, at every size */
 .faqALL .faqEXTRAcontainer details[open] > summary::before {
   content: "\2715";
   position: absolute;
@@ -2697,7 +2679,7 @@ fill: #ff8819 !important; background-color: #404041 !important; color: #ff8819 !
     flex-direction: column;
     justify-content: space-between;
     position: fixed;
-    top: 90px;
+    top: 105px !important;
     right: 20px;
     width: 30px;
     height: 21px;
@@ -2748,7 +2730,7 @@ fill: #ff8819 !important; background-color: #404041 !important; color: #ff8819 !
     right: -100%;
     width: 186px;
     height: auto;
-    padding: 130px 24px 40px 24px;
+    padding: 0px 20px 40px 24px;
     margin-bottom: 0;
     background-image: linear-gradient(
       165deg,
@@ -2827,30 +2809,25 @@ fill: #ff8819 !important; background-color: #404041 !important; color: #ff8819 !
     background-color: #a6a49f;
   }
 }
-  /* Toggle button sits right below the 50px grid (20px top + 50px height + 16px gap) */
   .faqMOBnav .hamburgerFAQlabel {
     top: 86px;
     right: 20px;
   }
-
-  /* 20px top padding for the grid; 45px bottom margin on grid leaves room for the X */
   .faqMOBnav .faqBODYnav {
     padding: 20px 20px 40px 24px;
   }
-
-  /* 50px x 50px 3x3 logo grid */
   .faqMOBnav .faqHEROgrid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3, 1fr);
     gap: 2px;
-    width: 50px;
-    height: 50px;
+    width: 60px;
+    height: 60px;
     margin-left: auto;
-    margin-bottom: 45px;
+    margin-bottom: 55px;
+    margin-top: 0px;
     flex-shrink: 0;
   }
-
   .faqMOBnav .faqHEROgriditem {
     display: flex;
     align-items: center;
@@ -2859,14 +2836,12 @@ fill: #ff8819 !important; background-color: #404041 !important; color: #ff8819 !
     height: 100%;
     overflow: hidden;
   }
-
   .faqMOBnav .faqHEROgriditem svg {
     width: 100%;
     height: 100%;
     display: block;
     fill: #fcfaf8;
   }
-
 </style>
 <div style="display: none;">
         <svg xmlns="http://www.w3.org/2000/svg">
@@ -2948,7 +2923,7 @@ fill: #ff8819 !important; background-color: #404041 !important; color: #ff8819 !
       <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="Kalamazoo Gazette logo"><use href="#KalamazooGazetteSolid"/></svg></div>
       <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="Muskegon Chronicle logo"><use href="#MuskegonChronicleSolid"/></svg></div>
       <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="false" role="img" aria-label="The Saginaw News logo"><use href="#SaginawNewsSolid"/></svg></div>
-      <div class="faqHEROgriditem noFAQselect"><svg aria-hidden="true" role="img" aria-label="Box"><use href="#Box"/></svg></div>
+      <div class="faqHEROgriditem noFAQselect"><svg style="color: #00b7ff !important" aria-hidden="true" role="img" aria-label="Box"><use href="#Box"/></svg></div>
     </div>
     <div class="faqBODYnavitem hoverBlue" style="border: 0;"><a href="#Home">Home</a></div>
     <div class="faqBODYnavitem hoverHow" style="border: 0;"><a>How do I </a></div>
